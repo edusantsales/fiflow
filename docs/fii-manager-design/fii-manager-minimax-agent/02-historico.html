@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FII Manager — Histórico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            surface: { page: '#FAF7F2', card: '#FFFFFF', elevated: '#FFFFFF', hover: '#F5F1E8' },
+            ink: { primary: '#1A1814', secondary: '#6B6358', muted: '#A39A8E', inverse: '#FFFFFF' },
+            accent: { DEFAULT: '#3D5A3D', primary: '#3D5A3D', hover: '#2F4A2F', subtle: 'rgba(61, 90, 61, 0.12)' },
+            status: { success: '#1B5E3A', error: '#A03030', warning: '#8A6E1F', tertiary: '#8A7A60' },
+            border: { DEFAULT: '#E8E2D6', subtle: '#F0EBE0', strong: '#1A1814' },
+          },
+          borderRadius: { card: '16px', btn: '8px', input: '6px' },
+          boxShadow: {
+            card: '0 1px 2px rgba(58, 50, 40, 0.04), 0 4px 12px rgba(58, 50, 40, 0.04)',
+            float: '0 8px 16px rgba(58, 50, 40, 0.08), 0 24px 48px rgba(58, 50, 40, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .bg-blueprint {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='%23E8E2D6' stroke-width='0.5' opacity='0.6'><rect x='20' y='20' width='80' height='60'/><rect x='105' y='20' width='60' height='100'/><rect x='170' y='20' width='50' height='45'/><rect x='20' y='90' width='80' height='50'/><rect x='170' y='75' width='50' height='80'/><rect x='20' y='150' width='100' height='70'/><rect x='125' y='130' width='95' height='40'/><rect x='125' y='180' width='95' height='40'/></g></svg>");
+      background-repeat: repeat; background-size: 240px 240px;
+    }
+  </style>
+</head>
+<body class="bg-surface-page text-ink-primary min-h-screen">
+  <div class="bg-blueprint min-h-screen">
+
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-border-subtle">
+      <div class="max-w-[1440px] mx-auto px-8 h-16 flex items-center gap-6">
+        <div class="flex items-center gap-2.5">
+          <svg width="22" height="28" viewBox="0 0 22 28" fill="none">
+            <rect x="2" y="2"  width="18" height="6" rx="1" stroke="#3D5A3D" stroke-width="1.2" fill="rgba(61,90,61,0.12)"/>
+            <rect x="2" y="11" width="18" height="6" rx="1" stroke="#3D5A3D" stroke-width="1.2" fill="rgba(61,90,61,0.12)"/>
+            <rect x="2" y="20" width="18" height="6" rx="1" stroke="#3D5A3D" stroke-width="1.2" fill="rgba(61,90,61,0.12)"/>
+          </svg>
+          <span class="font-semibold text-base tracking-tight">FII Manager</span>
+        </div>
+        <div class="flex-1 max-w-xl mx-auto">
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="Buscar ticker, tipo ou transação..." class="w-full pl-9 pr-16 py-2 bg-surface-page border border-border-default rounded-input text-sm placeholder:text-ink-muted focus:outline-none focus:border-accent-primary focus:ring-2 focus:ring-accent-subtle" />
+            <kbd class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-ink-muted bg-surface-hover px-1.5 py-0.5 rounded border border-border-subtle font-mono">⌘K</kbd>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="w-9 h-9 grid place-items-center text-ink-secondary hover:bg-surface-hover rounded-btn transition">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </button>
+          <div class="w-9 h-9 rounded-full bg-accent-subtle border border-border-default grid place-items-center text-accent-primary font-semibold text-sm">ES</div>
+        </div>
+      </div>
+      <div class="max-w-[1440px] mx-auto px-8 flex gap-1">
+        <button class="px-4 py-3 text-sm font-medium text-ink-secondary hover:text-ink-primary transition">Carteira</button>
+        <button class="px-4 py-3 text-sm font-medium text-accent-primary border-b-2 border-accent-primary -mb-px">Histórico</button>
+        <button class="px-4 py-3 text-sm font-medium text-ink-secondary hover:text-ink-primary transition">Dividendos</button>
+        <button class="px-4 py-3 text-sm font-medium text-ink-secondary hover:text-ink-primary transition">Análises</button>
+      </div>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto px-8 py-8 space-y-6">
+
+      <!-- Page header -->
+      <div class="flex items-end justify-between">
+        <div>
+          <h1 class="text-display font-semibold tracking-tight">Histórico de Transações</h1>
+          <p class="text-sm text-ink-secondary mt-1">47 transações · 2024 a 2026</p>
+        </div>
+        <button class="px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-hover rounded-input flex items-center gap-1.5 border border-border-default">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar CSV
+        </button>
+      </div>
+
+      <!-- Resumo do período (mini KPIs) -->
+      <section class="grid grid-cols-4 gap-4">
+        <div class="bg-surface-card border border-border-default rounded-card p-4">
+          <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted">Total Comprado</p>
+          <p class="font-mono text-lg font-medium text-ink-primary mt-1">R$ 178.450,00</p>
+          <p class="text-[10px] text-ink-muted font-mono mt-0.5">38 compras</p>
+        </div>
+        <div class="bg-surface-card border border-border-default rounded-card p-4">
+          <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted">Total Vendido</p>
+          <p class="font-mono text-lg font-medium text-ink-primary mt-1">R$ 15.318,58</p>
+          <p class="text-[10px] text-ink-muted font-mono mt-0.5">9 vendas</p>
+        </div>
+        <div class="bg-surface-card border border-border-default rounded-card p-4">
+          <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted">Proventos Recebidos</p>
+          <p class="font-mono text-lg font-medium text-status-tertiary mt-1">R$ 12.450,30</p>
+          <p class="text-[10px] text-ink-muted font-mono mt-0.5">142 pagamentos</p>
+        </div>
+        <div class="bg-surface-card border border-border-default rounded-card p-4">
+          <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted">Resultado Operações</p>
+          <p class="font-mono text-lg font-medium text-status-success mt-1">+R$ 4.872,40</p>
+          <p class="text-[10px] text-status-success font-mono mt-0.5">▲ +24,1%</p>
+        </div>
+      </section>
+
+      <!-- FILTROS AVANÇADOS -->
+      <div class="bg-surface-card border border-border-default rounded-card p-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <!-- Filtro de ano -->
+          <div>
+            <label class="text-[10px] font-medium tracking-wider uppercase text-ink-muted block mb-1.5">Ano</label>
+            <div class="flex items-center bg-surface-page border border-border-default rounded-input text-xs">
+              <button class="px-2.5 py-1.5 text-ink-secondary hover:text-ink-primary">2024</button>
+              <button class="px-2.5 py-1.5 bg-accent-subtle text-accent-primary font-medium">2025</button>
+              <button class="px-2.5 py-1.5 text-ink-secondary hover:text-ink-primary">2026</button>
+              <button class="px-2.5 py-1.5 text-ink-secondary hover:text-ink-primary border-l border-border-subtle">Todos</button>
+            </div>
+          </div>
+
+          <!-- Filtro de tipo de operação -->
+          <div>
+            <label class="text-[10px] font-medium tracking-wider uppercase text-ink-muted block mb-1.5">Operação</label>
+            <div class="flex items-center bg-surface-page border border-border-default rounded-input text-xs">
+              <button class="px-2.5 py-1.5 bg-accent-subtle text-accent-primary font-medium">Todas</button>
+              <button class="px-2.5 py-1.5 text-ink-secondary hover:text-ink-primary">Compras</button>
+              <button class="px-2.5 py-1.5 text-ink-secondary hover:text-ink-primary">Vendas</button>
+              <button class="px-2.5 py-1.5 text-ink-secondary hover:text-ink-primary">Proventos</button>
+            </div>
+          </div>
+
+          <!-- Ticker search -->
+          <div>
+            <label class="text-[10px] font-medium tracking-wider uppercase text-ink-muted block mb-1.5">Ticker</label>
+            <input type="text" value="HGLG11" class="px-3 py-1.5 text-xs font-mono bg-surface-page border border-accent-primary rounded-input w-32 text-ink-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle" />
+          </div>
+
+          <!-- Tipo de FII -->
+          <div>
+            <label class="text-[10px] font-medium tracking-wider uppercase text-ink-muted block mb-1.5">Tipo de FII</label>
+            <select class="px-3 py-1.5 text-xs bg-surface-page border border-border-default rounded-input text-ink-primary focus:outline-none focus:border-accent-primary">
+              <option>Todos</option>
+              <option>Tijolo</option>
+              <option>Papel</option>
+              <option>FOF</option>
+              <option>Hedge</option>
+            </select>
+          </div>
+
+          <!-- Período -->
+          <div>
+            <label class="text-[10px] font-medium tracking-wider uppercase text-ink-muted block mb-1.5">Período</label>
+            <div class="flex items-center gap-1.5 text-xs font-mono text-ink-secondary">
+              <input type="text" value="01/01/2025" class="px-2 py-1.5 bg-surface-page border border-border-default rounded-input w-28 text-ink-primary" />
+              <span>→</span>
+              <input type="text" value="30/06/2025" class="px-2 py-1.5 bg-surface-page border border-border-default rounded-input w-28 text-ink-primary" />
+            </div>
+          </div>
+
+          <div class="ml-auto self-end">
+            <button class="px-3 py-1.5 text-xs font-medium text-ink-secondary hover:bg-surface-hover rounded-input">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE DETALHADA -->
+      <div class="bg-surface-card border border-border-default rounded-card shadow-card p-5">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-h2 font-semibold tracking-tight">Resultados filtrados</h2>
+          <p class="text-xs text-ink-muted font-mono">23 transações · HGLG11 · 2025</p>
+        </div>
+
+        <div class="relative pl-9">
+          <div class="absolute left-3.5 top-3 bottom-3 w-px bg-border-default"></div>
+
+          <!-- Agrupar por mês -->
+          <div class="mb-2">
+            <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted bg-surface-card inline-block px-2 -ml-2 relative z-10">Junho · 2025</p>
+          </div>
+
+          <div class="relative py-3 group">
+            <div class="absolute -left-[28px] top-4 w-3.5 h-3.5 rounded-full bg-accent-primary border-2 border-surface-card group-hover:scale-125 transition"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">12 jun 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-ink-muted uppercase tracking-wider block">Compra</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">20 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 167,80</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-ink-primary">R$ 3.356,00</div>
+            </div>
+          </div>
+
+          <div class="relative py-3 group">
+            <div class="absolute -left-[28px] top-4 w-3.5 h-3.5 rounded-full bg-accent-primary border-2 border-surface-card group-hover:scale-125 transition"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">05 jun 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-ink-muted uppercase tracking-wider block">Compra</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">30 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 165,40</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-ink-primary">R$ 4.962,00</div>
+            </div>
+          </div>
+
+          <!-- Provento -->
+          <div class="relative py-3 group">
+            <div class="absolute -left-[30px] top-4 w-3.5 h-3.5 rotate-45 bg-status-tertiary border-2 border-surface-card"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">28 jun 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-status-tertiary uppercase tracking-wider block font-medium">Provento</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">170 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 0,95 / cota</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-status-tertiary">+R$ 161,50</div>
+            </div>
+          </div>
+
+          <div class="mt-6 mb-2">
+            <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted bg-surface-card inline-block px-2 -ml-2 relative z-10">Maio · 2025</p>
+          </div>
+
+          <div class="relative py-3 group">
+            <div class="absolute -left-[28px] top-4 w-3.5 h-3.5 rounded-full bg-accent-primary border-2 border-surface-card group-hover:scale-125 transition"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">18 mai 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-ink-muted uppercase tracking-wider block">Compra</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">50 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 162,10</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-ink-primary">R$ 8.105,00</div>
+            </div>
+          </div>
+
+          <!-- Venda -->
+          <div class="relative py-3 group">
+            <div class="absolute -left-[28px] top-4 w-3.5 h-3.5 rounded-full border-2 border-status-error bg-surface-card"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">08 mai 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-status-error uppercase tracking-wider block font-medium">Venda</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">20 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 168,90</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-ink-primary">R$ 3.378,00</div>
+            </div>
+          </div>
+
+          <div class="mt-6 mb-2">
+            <p class="text-[10px] font-medium tracking-wider uppercase text-ink-muted bg-surface-card inline-block px-2 -ml-2 relative z-10">Abril · 2025</p>
+          </div>
+
+          <div class="relative py-3 group">
+            <div class="absolute -left-[28px] top-4 w-3.5 h-3.5 rounded-full bg-accent-primary border-2 border-surface-card group-hover:scale-125 transition"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">22 abr 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-ink-muted uppercase tracking-wider block">Compra</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">50 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 158,30</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-ink-primary">R$ 7.915,00</div>
+            </div>
+          </div>
+
+          <div class="relative py-3 group">
+            <div class="absolute -left-[30px] top-4 w-3.5 h-3.5 rotate-45 bg-status-tertiary border-2 border-surface-card"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">15 abr 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-status-tertiary uppercase tracking-wider block font-medium">Provento</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">140 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 0,92 / cota</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-status-tertiary">+R$ 128,80</div>
+            </div>
+          </div>
+
+          <div class="relative py-3 group">
+            <div class="absolute -left-[28px] top-4 w-3.5 h-3.5 rounded-full bg-accent-primary border-2 border-surface-card"></div>
+            <div class="grid grid-cols-12 gap-4 items-center py-2.5 px-3 -mx-3 rounded-input hover:bg-surface-hover transition">
+              <div class="col-span-2">
+                <p class="text-[11px] text-ink-muted font-mono">02 abr 2025</p>
+              </div>
+              <div class="col-span-3 flex items-center gap-2">
+                <p class="font-mono font-medium text-ink-primary text-sm">HGLG11</p>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-accent-subtle text-accent-primary text-[10px] font-medium rounded-input">Tijolo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <span class="text-[10px] text-ink-muted uppercase tracking-wider block">Compra</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">20 cotas</div>
+              <div class="col-span-2 text-right font-mono text-xs text-ink-secondary">R$ 156,40</div>
+              <div class="col-span-2 text-right font-mono text-sm font-medium text-ink-primary">R$ 3.128,00</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-border-subtle text-center">
+          <button class="text-xs font-medium text-accent-primary hover:underline">Carregar mais (16 restantes) ↓</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FAB -->
+    <button class="fixed bottom-8 right-8 z-40 bg-accent-primary hover:bg-accent-hover text-text-inverse pl-4 pr-5 py-3.5 rounded-full shadow-float flex items-center gap-2 transition">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="text-sm font-medium">Nova transação</span>
+    </button>
+
+  </div>
+</body>
+</html>

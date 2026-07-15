@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FII Manager — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #f6f8fc; }
+    .card-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+    .card-hover { transition: all 0.2s ease; }
+    .card-hover:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); }
+    .positive { color: #059669; }
+    .negative { color: #dc2626; }
+    .progress-bar { height: 6px; border-radius: 3px; background: #e5e7eb; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">F</div>
+      <span class="font-bold text-lg text-gray-900">FII Manager</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <a href="dashboard.html" class="px-4 py-2 text-sm font-medium text-emerald-600 bg-emerald-50 rounded-lg">Dashboard</a>
+      <a href="historico.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100">Histórico</a>
+      <a href="adicionar.html" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 rounded-lg hover:bg-gray-100">+ Novo</a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p class="text-sm text-gray-500 mt-1">Resumo completo da sua carteira de FIIs</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <select class="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white text-gray-700">
+          <option>Últimos 12 meses</option>
+          <option>2026</option>
+          <option>2025</option>
+          <option>2024</option>
+        </select>
+        <button class="text-sm bg-emerald-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-emerald-700">Exportar</button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-white rounded-xl p-5 card-shadow card-hover">
+        <p class="text-sm text-gray-500 font-medium">Total Investido</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">R$ 187.450,00</p>
+        <p class="text-xs text-gray-400 mt-1">última atualização: hoje</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 card-shadow card-hover">
+        <p class="text-sm text-gray-500 font-medium">Valor Atual</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">R$ 214.823,50</p>
+        <p class="text-xs text-emerald-600 font-medium mt-1">+ R$ 27.373,50</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 card-shadow card-hover">
+        <p class="text-sm text-gray-500 font-medium">Lucro / Prejuízo</p>
+        <p class="text-2xl font-bold positive mt-1">+ R$ 27.373,50</p>
+        <p class="text-xs text-emerald-600 font-medium mt-1">+14,6%</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 card-shadow card-hover">
+        <p class="text-sm text-gray-500 font-medium">Ativos na Carteira</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">12</p>
+        <p class="text-xs text-gray-400 mt-1">6 com lucro · 6 com prejuízo</p>
+      </div>
+    </div>
+
+    <!-- Main Grid: Chart + Top Performers -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+      <!-- Portfolio Distribution -->
+      <div class="lg:col-span-2 bg-white rounded-xl p-6 card-shadow">
+        <h2 class="text-base font-semibold text-gray-900 mb-4">Distribuição da Carteira</h2>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-gray-700">HGLG11</span>
+              <span class="text-gray-600">18,5%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-emerald-500" style="width:18.5%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-gray-700">KNRI11</span>
+              <span class="text-gray-600">15,2%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width:15.2%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-gray-700">XPLG11</span>
+              <span class="text-gray-600">12,8%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-violet-500" style="width:12.8%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-gray-700">MXRF11</span>
+              <span class="text-gray-600">11,0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-amber-500" style="width:11%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-gray-700">BCFF11</span>
+              <span class="text-gray-600">9,3%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-rose-500" style="width:9.3%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-medium text-gray-700">Outros (7 ativos)</span>
+              <span class="text-gray-600">33,2%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill bg-gray-300" style="width:33.2%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Performers -->
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <h2 class="text-base font-semibold text-gray-900 mb-4">Maiores Retornos</h2>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between py-2 border-b border-gray-100">
+            <div>
+              <p class="font-medium text-gray-900">HGLG11</p>
+              <p class="text-xs text-gray-400">+23,4%</p>
+            </div>
+            <p class="font-semibold positive">+R$ 4.280,00</p>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-gray-100">
+            <div>
+              <p class="font-medium text-gray-900">KNRI11</p>
+              <p class="text-xs text-gray-400">+18,7%</p>
+            </div>
+            <p class="font-semibold positive">+R$ 3.150,00</p>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-gray-100">
+            <div>
+              <p class="font-medium text-gray-900">XPLG11</p>
+              <p class="text-xs text-gray-400">+12,2%</p>
+            </div>
+            <p class="font-semibold positive">+R$ 2.890,00</p>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-gray-100">
+            <div>
+              <p class="font-medium text-gray-900">MXRF11</p>
+              <p class="text-xs text-gray-400">+8,9%</p>
+            </div>
+            <p class="font-semibold positive">+R$ 1.720,00</p>
+          </div>
+          <div class="flex items-center justify-between py-2">
+            <div>
+              <p class="font-medium text-gray-900">BCFF11</p>
+              <p class="text-xs text-gray-400">+5,6%</p>
+            </div>
+            <p class="font-semibold positive">+R$ 980,00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Holdings Table -->
+    <div class="bg-white rounded-xl card-shadow overflow-hidden">
+      <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+        <h2 class="text-base font-semibold text-gray-900">Posição Detalhada</h2>
+        <span class="text-xs text-gray-400">12 ativos</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-gray-50 text-left">
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Ativo</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Preço Médio</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Quantidade</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Preço Atual</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Valor Investido</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Valor Atual</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Lucro/Prej.</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">%</th>
+              <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">% Carteira</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-semibold text-gray-900">HGLG11</td>
+              <td class="px-6 py-4 text-gray-700">R$ 168,50</td>
+              <td class="px-6 py-4 text-gray-700">200</td>
+              <td class="px-6 py-4 text-gray-700">R$ 189,40</td>
+              <td class="px-6 py-4 text-gray-700">R$ 33.700,00</td>
+              <td class="px-6 py-4 text-gray-700">R$ 37.880,00</td>
+              <td class="px-6 py-4 positive font-medium">+R$ 4.180,00</td>
+              <td class="px-6 py-4"><span class="positive font-medium">+12,4%</span></td>
+              <td class="px-6 py-4 text-gray-700">18,5%</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-semibold text-gray-900">KNRI11</td>
+              <td class="px-6 py-4 text-gray-700">R$ 142,30</td>
+              <td class="px-6 py-4 text-gray-700">220</td>
+              <td class="px-6 py-4 text-gray-700">R$ 155,80</td>
+              <td class="px-6 py-4 text-gray-700">R$ 31.306,00</td>
+              <td class="px-6 py-4 text-gray-700">R$ 34.276,00</td>
+              <td class="px-6 py-4 positive font-medium">+R$ 2.970,00</td>
+              <td class="px-6 py-4"><span class="positive font-medium">+9,5%</span></td>
+              <td class="px-6 py-4 text-gray-700">15,2%</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-semibold text-gray-900">XPLG11</td>
+              <td class="px-6 py-4 text-gray-700">R$ 95,20</td>
+              <td class="px-6 py-4 text-gray-700">280</td>
+              <td class="px-6 py-4 text-gray-700">R$ 102,50</td>
+              <td class="px-6 py-4 text-gray-700">R$ 26.656,00</td>
+              <td class="px-6 py-4 text-gray-700">R$ 28.700,00</td>
+              <td class="px-6 py-4 positive font-medium">+R$ 2.044,00</td>
+              <td class="px-6 py-4"><span class="positive font-medium">+7,7%</span></td>
+              <td class="px-6 py-4 text-gray-700">12,8%</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-semibold text-gray-900">MXRF11</td>
+              <td class="px-6 py-4 text-gray-700">R$ 9,45</td>
+              <td class="px-6 py-4 text-gray-700">5.000</td>
+              <td class="px-6 py-4 text-gray-700">R$ 9,88</td>
+              <td class="px-6 py-4 text-gray-700">R$ 47.250,00</td>
+              <td class="px-6 py-4 text-gray-700">R$ 49.400,00</td>
+              <td class="px-6 py-4 positive font-medium">+R$ 2.150,00</td>
+              <td class="px-6 py-4"><span class="positive font-medium">+4,6%</span></td>
+              <td class="px-6 py-4 text-gray-700">11,0%</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-semibold text-gray-900">BCFF11</td>
+              <td class="px-6 py-4 text-gray-700">R$ 58,70</td>
+              <td class="px-6 py-4 text-gray-700">300</td>
+              <td class="px-6 py-4 text-gray-700">R$ 62,10</td>
+              <td class="px-6 py-4 text-gray-700">R$ 17.610,00</td>
+              <td class="px-6 py-4 text-gray-700">R$ 18.630,00</td>
+              <td class="px-6 py-4 positive font-medium">+R$ 1.020,00</td>
+              <td class="px-6 py-4"><span class="positive font-medium">+5,8%</span></td>
+              <td class="px-6 py-4 text-gray-700">9,3%</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-semibold text-gray-900">CPTS11</td>
+              <td class="px-6 py-4 text-gray-700">R$ 78,30</td>
+              <td class="px-6 py-4 text-gray-700">150</td>
+              <td class="px-6 py-4 text-gray-700">R$ 72,40</td>
+              <td class="px-6 py-4 text-gray-700">R$ 11.745,00</td>
+              <td class="px-6 py-4 text-gray-700">R$ 10.860,00</td>
+              <td class="px-6 py-4 negative font-medium">-R$ 885,00</td>
+              <td class="px-6 py-4"><span class="negative font-medium">-7,5%</span></td>
+              <td class="px-6 py-4 text-gray-700">5,5%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer totals -->
+    <div class="mt-6 bg-white rounded-xl p-5 card-shadow flex flex-wrap gap-8">
+      <div>
+        <p class="text-xs text-gray-500 font-medium">Total Investido</p>
+        <p class="text-lg font-bold text-gray-900">R$ 187.450,00</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 font-medium">Valor Atual Total</p>
+        <p class="text-lg font-bold text-gray-900">R$ 214.823,50</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 font-medium">Lucro / Prejuízo Total</p>
+        <p class="text-lg font-bold positive">+ R$ 27.373,50</p>
+      </div>
+      <div>
+        <p class="text-xs text-gray-500 font-medium">% Total</p>
+        <p class="text-lg font-bold positive">+14,6%</p>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

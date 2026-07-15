@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Histórico · Carteira FII</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    .filters {
+      display: flex;
+      align-items: end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px;
+      border: 1px solid var(--ink);
+    }
+    .filters .field-group { min-width: 180px; flex: 1 1 180px; }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+    }
+    .seg button {
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: var(--t-tiny);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--ink);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .seg button:last-child { border-right: 0; }
+    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+    .year-divider {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin: 32px 0 12px;
+    }
+    .year-divider .yr {
+      font-family: var(--font-display);
+      font-variation-settings: "opsz" 144;
+      font-weight: 500;
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .year-divider .line {
+      flex: 1;
+      border-top: 1px solid var(--ink);
+      transform: translateY(-6px);
+    }
+    .year-divider .ct {
+      font-family: var(--font-mono);
+      font-size: var(--t-tiny);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .buy  { color: var(--ink); }
+    .sell { color: var(--ember); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="meta" style="padding-left: 16px; padding-right: 16px;">
+        <div class="wordmark"><span class="dot"></span>FII/Log</div>
+        <div class="muted" style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 8px;">
+          Carta de bordo · v0.1
+        </div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <a class="side-link" href="dashboard.html">Painel</a>
+        <a class="side-link" href="holdings.html">Posições</a>
+        <a class="side-link" href="transaction.html">Lançar</a>
+        <a class="side-link" href="history.html" aria-current="page">Histórico</a>
+      </nav>
+
+      <div style="margin-top: auto; padding: 0 16px;">
+        <div class="eyebrow" style="margin-bottom: 8px;">Cotações · ago/2025</div>
+        <div class="tickrow" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div style="margin-bottom: 24px;">
+        <div class="eyebrow">Histórico</div>
+        <h1 class="font-display" style="font-variation-settings: 'opsz' 144, 'SOFT' 0; font-weight: 500; font-size: 2.75rem; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 0;">
+          O extrato da travessia.
+        </h1>
+        <div class="muted font-mono" style="font-size: var(--t-small); margin-top: 6px;">
+          Todas as operações, agrupadas por ano · com filtro por ativo
+        </div>
+      </div>
+
+      <section class="filters" aria-label="Filtros do histórico">
+        <div class="field-group">
+          <label class="field-label" for="f-year">Ano</label>
+          <div class="seg" id="f-year" role="group" aria-label="Ano">
+            <button aria-pressed="true">Todos</button>
+            <button aria-pressed="false">2025</button>
+            <button aria-pressed="false">2024</button>
+            <button aria-pressed="false">2023</button>
+          </div>
+        </div>
+        <div class="field-group" style="flex: 2 1 280px;">
+          <label class="field-label" for="f-ticker">Ativo</label>
+          <select id="f-ticker" class="field">
+            <option>Todos os ativos</option>
+            <option>HGLG11</option>
+            <option>XPML11</option>
+            <option>MXRF11</option>
+            <option>VISC11</option>
+            <option>BCFF11</option>
+          </select>
+        </div>
+        <div class="field-group" style="flex: 1 1 180px;">
+          <label class="field-label" for="f-type">Tipo</label>
+          <div class="seg" id="f-type" role="group" aria-label="Tipo">
+            <button aria-pressed="true">Tudo</button>
+            <button aria-pressed="false">Compra</button>
+            <button aria-pressed="false">Venda</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2025 -->
+      <section>
+        <div class="year-divider">
+          <span class="yr">2025</span>
+          <span class="line"></span>
+          <span class="ct">14 operações · R$ 38.420,00 aportado</span>
+        </div>
+        <table class="t-data" aria-label="Operações de 2025">
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Ativo</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Qtd.</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Total</th>
+              <th scope="col">Taxas</th>
+              <th scope="col">Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>16/09/2025</td>
+              <td><span class="ticker">HGLG11</span></td>
+              <td class="buy">Compra</td>
+              <td>20</td>
+              <td>R$ 172,80</td>
+              <td>R$ 3.456,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Aporte mensal</td>
+            </tr>
+            <tr>
+              <td>02/09/2025</td>
+              <td><span class="ticker">XPML11</span></td>
+              <td class="buy">Compra</td>
+              <td>30</td>
+              <td>R$  97,40</td>
+              <td>R$ 2.922,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">—</td>
+            </tr>
+            <tr>
+              <td>12/08/2025</td>
+              <td><span class="ticker">MXRF11</span></td>
+              <td class="buy">Compra</td>
+              <td>200</td>
+              <td>R$  10,42</td>
+              <td>R$ 2.084,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Reforço</td>
+            </tr>
+            <tr>
+              <td>28/07/2025</td>
+              <td><span class="ticker">HGLG11</span></td>
+              <td class="sell">Venda</td>
+              <td>10</td>
+              <td>R$ 175,20</td>
+              <td>R$ 1.752,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Rebalanceamento</td>
+            </tr>
+            <tr>
+              <td>03/07/2025</td>
+              <td><span class="ticker">IRDM11</span></td>
+              <td class="buy">Compra</td>
+              <td>20</td>
+              <td>R$  80,10</td>
+              <td>R$ 1.602,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Posição inicial</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2024 -->
+      <section>
+        <div class="year-divider">
+          <span class="yr">2024</span>
+          <span class="line"></span>
+          <span class="ct">11 operações · R$ 92.658,82 aportado</span>
+        </div>
+        <table class="t-data" aria-label="Operações de 2024">
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Ativo</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Qtd.</th>
+              <th scope="col">Preço</th>
+              <th scope="col">Total</th>
+              <th scope="col">Taxas</th>
+              <th scope="col">Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>22/11/2024</td>
+              <td><span class="ticker">BCFF11</span></td>
+              <td class="buy">Compra</td>
+              <td>50</td>
+              <td>R$  67,80</td>
+              <td>R$ 3.390,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">—</td>
+            </tr>
+            <tr>
+              <td>14/10/2024</td>
+              <td><span class="ticker">RBRR11</span></td>
+              <td class="buy">Compra</td>
+              <td>90</td>
+              <td>R$  85,30</td>
+              <td>R$ 7.677,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Posição inicial</td>
+            </tr>
+            <tr>
+              <td>03/09/2024</td>
+              <td><span class="ticker">HGLG11</span></td>
+              <td class="buy">Compra</td>
+              <td>100</td>
+              <td>R$ 165,20</td>
+              <td>R$ 16.520,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Aporte grande</td>
+            </tr>
+            <tr>
+              <td>11/06/2024</td>
+              <td><span class="ticker">VISC11</span></td>
+              <td class="buy">Compra</td>
+              <td>130</td>
+              <td>R$ 108,20</td>
+              <td>R$ 14.066,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Posição inicial</td>
+            </tr>
+            <tr>
+              <td>02/04/2024</td>
+              <td><span class="ticker">XPML11</span></td>
+              <td class="buy">Compra</td>
+              <td>170</td>
+              <td>R$ 105,40</td>
+              <td>R$ 17.918,00</td>
+              <td>R$ 3,90</td>
+              <td class="muted">Posição inicial</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

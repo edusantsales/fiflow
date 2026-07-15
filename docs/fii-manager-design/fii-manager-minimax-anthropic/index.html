@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carteira FII — protótipo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    /* Página-índice só pra navegação entre protótipos. */
+    .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .index-grid { grid-template-columns: 1fr; } }
+    .index-card {
+      padding: 32px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 120ms ease;
+    }
+    .index-card:hover { background: var(--paper-soft); }
+    .index-card .ix-num {
+      font-family: var(--font-mono);
+      font-size: var(--t-tiny);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .index-card .ix-title {
+      font-family: var(--font-display);
+      font-variation-settings: "opsz" 144, "SOFT" 0;
+      font-weight: 500;
+      font-size: 2.25rem;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+    .index-card .ix-desc {
+      font-family: var(--font-body);
+      color: var(--ink-soft);
+      max-width: 36ch;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="meta" style="padding-left: 16px; padding-right: 16px;">
+        <div class="wordmark"><span class="dot"></span>FII/Log</div>
+        <div class="muted" style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 8px;">
+          Carta de bordo · v0.1
+        </div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <a class="side-link" href="dashboard.html" aria-current="page">Painel</a>
+        <a class="side-link" href="holdings.html">Posições</a>
+        <a class="side-link" href="transaction.html">Lançar</a>
+        <a class="side-link" href="history.html">Histórico</a>
+      </nav>
+
+      <div style="margin-top: auto; padding: 0 16px;">
+        <div class="eyebrow" style="margin-bottom: 8px;">Cotações · ago/2025</div>
+        <div class="tickrow" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="ribbon">
+        <div>
+          <div class="eyebrow">Protótipos · escolha uma tela</div>
+          <h1 class="font-display" style="font-variation-settings: 'opsz' 144, 'SOFT' 0; font-weight: 500; font-size: 3rem; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 0;">
+            Quatro visões da <em>mesma</em> carteira.
+          </h1>
+        </div>
+        <div class="eyebrow">2025 · W38</div>
+      </div>
+
+      <p style="max-width: 60ch; color: var(--ink-soft); margin-top: 24px;">
+        Cada cartão é uma página navegável em HTML + Tailwind, alimentada pelos
+        mesmos tokens visuais. Mesmos dados, quatro pontos de vista — é como
+        um navegador consulta a mesma carta por instrumentos diferentes.
+      </p>
+
+      <section class="index-grid" style="margin-top: 48px;">
+        <a class="index-card" href="dashboard.html">
+          <span class="ix-num">01 · Painel</span>
+          <span class="ix-title">O rumo da carteira.</span>
+          <span class="ix-desc">Um número grande, uma bússola, e o que você precisa decidir este mês.</span>
+        </a>
+        <a class="index-card" href="holdings.html">
+          <span class="ix-num">02 · Posições</span>
+          <span class="ix-title">Cada FII, em linha.</span>
+          <span class="ix-desc">Preço médio, atual, lucro/prejuízo e peso na carteira. Tabela densa, sem ruído.</span>
+        </a>
+        <a class="index-card" href="transaction.html">
+          <span class="ix-num">03 · Lançar</span>
+          <span class="ix-title">Registrar uma ordem.</span>
+          <span class="ix-desc">Compra ou venda, com cálculo de preço médio em tempo real.</span>
+        </a>
+        <a class="index-card" href="history.html">
+          <span class="ix-num">04 · Histórico</span>
+          <span class="ix-title">O extrato da travessia.</span>
+          <span class="ix-desc">Todas as operações, com filtro por ano e por ativo.</span>
+        </a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lançar ordem · Carteira FII</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    .grid-form {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 0;
+      border: 1px solid var(--ink);
+    }
+    @media (max-width: 880px) { .grid-form { grid-template-columns: 1fr; } }
+    .grid-form > .g-side + .g-side { border-left: 1px solid var(--ink); }
+    @media (max-width: 880px) {
+      .grid-form > .g-side + .g-side { border-left: 0; border-top: 1px solid var(--ink); }
+    }
+    .g-side { padding: 32px; }
+
+    .seg-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--ink);
+      margin-bottom: 24px;
+    }
+    .seg-side button {
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: var(--t-tiny);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 0;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .seg-side button + button { border-left: 1px solid var(--ink); }
+    .seg-side button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+    .preview-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: var(--t-small);
+      font-variant-numeric: tabular-nums;
+    }
+    .preview-line:last-of-type { border-bottom: 0; }
+    .preview-line .k { color: var(--ink-faint); letter-spacing: 0.14em; text-transform: uppercase; font-size: var(--t-tiny); }
+    .preview-line .v { font-size: var(--t-body); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="meta" style="padding-left: 16px; padding-right: 16px;">
+        <div class="wordmark"><span class="dot"></span>FII/Log</div>
+        <div class="muted" style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 8px;">
+          Carta de bordo · v0.1
+        </div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <a class="side-link" href="dashboard.html">Painel</a>
+        <a class="side-link" href="holdings.html">Posições</a>
+        <a class="side-link" href="transaction.html" aria-current="page">Lançar</a>
+        <a class="side-link" href="history.html">Histórico</a>
+      </nav>
+
+      <div style="margin-top: auto; padding: 0 16px;">
+        <div class="eyebrow" style="margin-bottom: 8px;">Cotações · ago/2025</div>
+        <div class="tickrow" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div style="margin-bottom: 24px;">
+        <div class="eyebrow">Lançar ordem</div>
+        <h1 class="font-display" style="font-variation-settings: 'opsz' 144, 'SOFT' 0; font-weight: 500; font-size: 2.75rem; letter-spacing: -0.03em; line-height: 1; margin: 8px 0 0;">
+          Registrar uma operação.
+        </h1>
+        <div class="muted font-mono" style="font-size: var(--t-small); margin-top: 6px;">
+          Compra ou venda · preço médio recalculado ao salvar
+        </div>
+      </div>
+
+      <section class="grid-form" aria-labelledby="form-label">
+        <div class="g-side">
+          <h2 id="form-label" class="eyebrow" style="margin-bottom: 16px;">Dados da ordem</h2>
+
+          <div class="seg-side" role="group" aria-label="Tipo de operação">
+            <button type="button" aria-pressed="true">Compra</button>
+            <button type="button" aria-pressed="false">Venda</button>
+          </div>
+
+          <form style="display: grid; gap: 22px;">
+            <div>
+              <label class="field-label" for="ticker">Ativo</label>
+              <input id="ticker" class="field" type="text" placeholder="HGLG11" value="HGLG11" autocomplete="off" />
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px;">
+              <div>
+                <label class="field-label" for="date">Data</label>
+                <input id="date" class="field" type="text" placeholder="dd/mm/aaaa" value="16/09/2025" />
+              </div>
+              <div>
+                <label class="field-label" for="qty">Quantidade</label>
+                <input id="qty" class="field" type="text" inputmode="numeric" value="20" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px;">
+              <div>
+                <label class="field-label" for="price">Preço unitário (R$)</label>
+                <input id="price" class="field" type="text" inputmode="decimal" value="172,80" />
+              </div>
+              <div>
+                <label class="field-label" for="fees">Taxas (R$)</label>
+                <input id="fees" class="field" type="text" inputmode="decimal" value="3,90" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="note">Nota (opcional)</label>
+              <input id="note" class="field" type="text" placeholder="Aporte mensal · diversificação logística" />
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 8px;">
+              <button type="button" class="btn">Salvar ordem</button>
+              <a href="dashboard.html" class="btn btn-ghost">Cancelar</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="g-side">
+          <h2 class="eyebrow" style="margin-bottom: 16px;">Resumo da operação</h2>
+
+          <div class="preview-line"><span class="k">Total da ordem</span><span class="v">R$ 3.459,90</span></div>
+          <div class="preview-line"><span class="k">Custo com taxas</span><span class="v">R&thinsp;3,90</span></div>
+          <div class="preview-line"><span class="k">Posição atual</span><span class="v">180 cotas</span></div>
+          <div class="preview-line"><span class="k">Após esta ordem</span><span class="v">200 cotas</span></div>
+          <div class="preview-line"><span class="k">Preço médio atual</span><span class="v">R$ 168,42</span></div>
+          <div class="preview-line">
+            <span class="k">Novo preço médio</span>
+            <span class="v" style="font-weight: 600;">R$ 169,20</span>
+          </div>
+          <div class="preview-line">
+            <span class="k">% Carteira (após)</span>
+            <span class="v">24%</span>
+          </div>
+
+          <div style="margin-top: 24px; padding: 16px; border: 1px solid var(--ember);">
+            <div class="eyebrow" style="color: var(--ember);">Atenção</div>
+            <p class="font-mono" style="font-size: var(--t-small); margin: 6px 0 0; line-height: 1.5;">
+              Esta compra eleva HGLG11 para 24% da carteira — acima do limite
+              que você mesmo definiu (20%).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Histórico — FII Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#fafaf9',
+            surface: '#ffffff',
+            ink: '#1c1917',
+            'text-secondary': '#57534e',
+            muted: '#78716c',
+            line: '#e7e5e4',
+            accent: '#0f766e',
+            'accent-hover': '#115e59',
+            'accent-light': '#ccfbf1',
+            'accent-soft': '#f0fdfa',
+            profit: '#059669',
+            'profit-soft': '#d1fae5',
+            loss: '#e11d48',
+            'loss-soft': '#ffe4e6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'SF Pro Display', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SF Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-base text-ink">
+  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-accent text-white flex items-center justify-center font-bold text-sm shadow-md">FII</div>
+        <div>
+          <h1 class="text-base font-semibold tracking-tight">FII Manager</h1>
+          <p class="text-[11px] text-muted -mt-0.5">Controle total da sua carteira</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="btn-ghost px-4 py-2 text-sm">Dashboard</a>
+        <a href="historico.html" class="btn-ghost px-4 py-2 text-sm text-ink">Histórico</a>
+        <a href="nova-transacao.html" class="btn-primary px-4 py-2 text-sm ml-2">Nova transação</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <section class="mb-6 animate-fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl lg:text-3xl font-semibold tracking-tight">Histórico de transações</h2>
+          <p class="text-text-secondary mt-1">Todas as compras e vendas registradas, filtráveis por ano e ativo.</p>
+        </div>
+        <a href="nova-transacao.html" class="btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-2 self-start">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Nova transação
+        </a>
+      </div>
+    </section>
+
+    <section class="card p-5 mb-6 animate-fade-in" style="animation-delay:0.04s">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="ano">Ano</label>
+          <select id="ano">
+            <option value="todos">Todos os anos</option>
+            <option value="2026" selected>2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+        <div>
+          <label for="ativo">Ativo</label>
+          <select id="ativo">
+            <option value="todos">Todos os ativos</option>
+            <option value="MXRF11">MXRF11</option>
+            <option value="HGLG11">HGLG11</option>
+            <option value="KNRI11">KNRI11</option>
+            <option value="XPLG11">XPLG11</option>
+          </select>
+        </div>
+        <div>
+          <label for="tipo">Tipo</label>
+          <select id="tipo">
+            <option value="todos">Compra e venda</option>
+            <option value="compra">Compra</option>
+            <option value="venda">Venda</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button class="btn-secondary w-full px-4 py-2.5 text-sm">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card overflow-hidden animate-fade-in" style="animation-delay:0.08s">
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full min-w-[800px]">
+          <thead>
+            <tr class="bg-base/50 border-b border-line">
+              <th class="table-header text-left px-5 py-3">Data</th>
+              <th class="table-header text-left px-4 py-3">Ativo</th>
+              <th class="table-header text-left px-4 py-3">Tipo</th>
+              <th class="table-header text-right px-4 py-3">Quantidade</th>
+              <th class="table-header text-right px-4 py-3">Preço unitário</th>
+              <th class="table-header text-right px-4 py-3">Valor total</th>
+              <th class="table-header text-right px-5 py-3">Resultado</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">02/07/2026</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">MX</div>
+                  <span class="font-semibold">MXRF11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">COMPRA</span></td>
+              <td class="px-4 py-4 text-right font-mono">400</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10,67</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 4.268,00</td>
+              <td class="px-5 py-4 text-right font-mono text-muted">—</td>
+            </tr>
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">15/06/2026</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">HG</div>
+                  <span class="font-semibold">HGLG11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">VENDA</span></td>
+              <td class="px-4 py-4 text-right font-mono">300</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 17,34</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 5.202,00</td>
+              <td class="px-5 py-4 text-right font-mono text-profit">+R$ 102,00</td>
+            </tr>
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">03/05/2026</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">KN</div>
+                  <span class="font-semibold">KNRI11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">COMPRA</span></td>
+              <td class="px-4 py-4 text-right font-mono">500</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 12,92</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 6.460,00</td>
+              <td class="px-5 py-4 text-right font-mono text-muted">—</td>
+            </tr>
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">10/12/2025</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">XP</div>
+                  <span class="font-semibold">XPLG11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">COMPRA</span></td>
+              <td class="px-4 py-4 text-right font-mono">1.100</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 9,85</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10.835,00</td>
+              <td class="px-5 py-4 text-right font-mono text-muted">—</td>
+            </tr>
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">22/09/2024</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">KN</div>
+                  <span class="font-semibold">KNRI11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">COMPRA</span></td>
+              <td class="px-4 py-4 text-right font-mono">1.200</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 12,80</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 15.360,00</td>
+              <td class="px-5 py-4 text-right font-mono text-muted">—</td>
+            </tr>
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">08/06/2024</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">HG</div>
+                  <span class="font-semibold">HGLG11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">COMPRA</span></td>
+              <td class="px-4 py-4 text-right font-mono">2.200</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 17,40</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 38.280,00</td>
+              <td class="px-5 py-4 text-right font-mono text-muted">—</td>
+            </tr>
+            <tr class="hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4 font-mono text-text-secondary">12/03/2024</td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-md bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-[10px]">MX</div>
+                  <span class="font-semibold">MXRF11</span>
+                </div>
+              </td>
+              <td class="px-4 py-4"><span class="badge badge-neutral">COMPRA</span></td>
+              <td class="px-4 py-4 text-right font-mono">3.600</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10,35</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 37.260,00</td>
+              <td class="px-5 py-4 text-right font-mono text-muted">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-4 border-t border-line flex items-center justify-between text-xs text-muted">
+        <span>Mostrando 7 transações</span>
+        <div class="flex items-center gap-2">
+          <button class="btn-ghost px-3 py-1.5 text-xs" disabled>Anterior</button>
+          <span class="font-medium text-ink">1</span>
+          <button class="btn-ghost px-3 py-1.5 text-xs" disabled>Próximo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line mt-8 py-6">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-muted">© 2026 FII Manager. Protótipo de validação de design.</p>
+      <p class="text-xs text-muted">Dados de exemplo. Não constitui recomendação de investimento.</p>
+    </div>
+  </footer>
+</body>
+</html>

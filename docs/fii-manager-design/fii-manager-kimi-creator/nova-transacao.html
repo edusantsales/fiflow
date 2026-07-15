@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FII Manager - Nova Transação</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: { page: '#0B0C10', card: '#15171E', elevated: '#1E212B', alt: '#11131A' },
+            accent: { primary: '#7C5CFF', hover: '#9178FF', subtle: 'rgba(124,92,255,0.12)' },
+            text: { primary: '#F4F4F5', secondary: '#A1A1AA', muted: '#71717A' },
+            status: { success: '#22C55E', danger: '#EF4444' }
+          },
+          fontFamily: { display: ['Space Grotesk', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-surface-page text-text-primary font-body min-h-screen">
+  <!-- Nav fixa minimalista -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-surface-page/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-accent-primary flex items-center justify-center text-white font-bold font-display">F</div>
+        <span class="font-display font-bold text-lg tracking-tight">FII Manager</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm text-text-secondary">
+        <a href="dashboard.html" class="hover:text-text-primary transition">Dashboard</a>
+        <a href="carteira.html" class="hover:text-text-primary transition">Carteira</a>
+        <a href="historico.html" class="hover:text-text-primary transition">Histórico</a>
+        <a href="nova-transacao.html" class="px-4 py-2 rounded-lg bg-accent-primary text-white font-medium hover:bg-accent-hover transition">+ Transação</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-surface-elevated border-t border-white/10 flex justify-around py-3 text-xs">
+    <a href="dashboard.html" class="flex flex-col items-center text-text-muted hover:text-text-primary">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Dashboard
+    </a>
+    <a href="carteira.html" class="flex flex-col items-center text-text-muted hover:text-text-primary">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Carteira
+    </a>
+    <a href="historico.html" class="flex flex-col items-center text-text-muted hover:text-text-primary">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Histórico
+    </a>
+    <a href="nova-transacao.html" class="flex flex-col items-center text-accent-primary font-medium">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      Nova
+    </a>
+  </div>
+
+  <main class="pt-24 pb-24 md:pb-12 px-6 max-w-2xl mx-auto">
+    <!-- Header -->
+    <section class="mb-8">
+      <a href="dashboard.html" class="inline-flex items-center text-text-muted text-sm hover:text-accent-primary transition mb-4">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+        Voltar para Dashboard
+      </a>
+      <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight">
+        Nova <span class="text-accent-primary">transação</span>
+      </h1>
+      <p class="text-text-secondary mt-2">Registre uma compra ou venda de fundo imobiliário.</p>
+    </section>
+
+    <!-- Formulário -->
+    <form class="bg-surface-card border border-white/5 rounded-2xl p-6 md:p-8 space-y-6">
+      <!-- Tipo de transação -->
+      <div>
+        <label class="block text-text-muted text-xs uppercase tracking-wider font-medium mb-3">Tipo de transação</label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="cursor-pointer">
+            <input type="radio" name="tipo" value="compra" class="peer sr-only" checked />
+            <div class="px-4 py-3 rounded-xl border border-white/10 bg-surface-elevated text-center text-text-secondary peer-checked:border-accent-primary peer-checked:bg-accent-subtle peer-checked:text-accent-primary transition">
+              <span class="font-medium">Compra</span>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="tipo" value="venda" class="peer sr-only" />
+            <div class="px-4 py-3 rounded-xl border border-white/10 bg-surface-elevated text-center text-text-secondary peer-checked:border-accent-primary peer-checked:bg-accent-subtle peer-checked:text-accent-primary transition">
+              <span class="font-medium">Venda</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Ativo -->
+      <div>
+        <label for="ativo" class="block text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Ativo (ticket)</label>
+        <input type="text" id="ativo" placeholder="Ex: HGLG11" class="w-full bg-surface-elevated border border-white/10 rounded-lg px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary uppercase" />
+        <p class="text-text-muted text-xs mt-2">Digite o código do FII, como HGLG11, XPML11, VISC11...</p>
+      </div>
+
+      <!-- Data -->
+      <div>
+        <label for="data" class="block text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Data da transação</label>
+        <input type="date" id="data" class="w-full bg-surface-elevated border border-white/10 rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent-primary" />
+      </div>
+
+      <!-- Quantidade e Preço -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="quantidade" class="block text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Quantidade</label>
+          <input type="number" id="quantidade" placeholder="0" min="1" class="w-full bg-surface-elevated border border-white/10 rounded-lg px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary" />
+        </div>
+        <div>
+          <label for="preco" class="block text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Preço unitário (R$)</label>
+          <input type="number" id="preco" placeholder="0,00" step="0.01" class="w-full bg-surface-elevated border border-white/10 rounded-lg px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-primary" />
+        </div>
+      </div>
+
+      <!-- Preço total estimado -->
+      <div class="bg-surface-alt border border-white/5 rounded-xl p-4 flex items-center justify-between">
+        <span class="text-text-secondary text-sm">Total estimado</span>
+        <span class="font-display text-2xl font-bold text-text-primary">R$ 0,00</span>
+      </div>
+
+      <!-- Ações -->
+      <div class="flex flex-col md:flex-row gap-3 pt-4">
+        <a href="dashboard.html" class="px-5 py-3 rounded-lg border border-white/10 text-text-secondary font-medium text-center hover:border-accent-primary hover:text-text-primary transition">
+          Cancelar
+        </a>
+        <button type="submit" class="px-5 py-3 rounded-lg bg-accent-primary text-white font-medium hover:bg-accent-hover transition">
+          Salvar transação
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Simulação simples do cálculo de total
+    const quantidade = document.getElementById('quantidade');
+    const preco = document.getElementById('preco');
+    const total = document.querySelector('.font-display.text-2xl');
+
+    function calcularTotal() {
+      const q = parseFloat(quantidade.value) || 0;
+      const p = parseFloat(preco.value) || 0;
+      const t = q * p;
+      total.textContent = 'R$ ' + t.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    quantidade.addEventListener('input', calcularTotal);
+    preco.addEventListener('input', calcularTotal);
+  </script>
+</body>
+</html>

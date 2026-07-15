@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FII Manager - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: { page: '#0B0C10', card: '#15171E', elevated: '#1E212B', alt: '#11131A' },
+            accent: { primary: '#7C5CFF', hover: '#9178FF', subtle: 'rgba(124,92,255,0.12)' },
+            text: { primary: '#F4F4F5', secondary: '#A1A1AA', muted: '#71717A' },
+            status: { success: '#22C55E', danger: '#EF4444' }
+          },
+          fontFamily: { display: ['Space Grotesk', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-surface-page text-text-primary font-body min-h-screen">
+  <!-- Nav fixa minimalista -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-surface-page/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-accent-primary flex items-center justify-center text-white font-bold font-display">F</div>
+        <span class="font-display font-bold text-lg tracking-tight">FII Manager</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm text-text-secondary">
+        <a href="dashboard.html" class="text-text-primary font-medium">Dashboard</a>
+        <a href="carteira.html" class="hover:text-text-primary transition">Carteira</a>
+        <a href="historico.html" class="hover:text-text-primary transition">Histórico</a>
+        <a href="nova-transacao.html" class="px-4 py-2 rounded-lg bg-accent-primary text-white font-medium hover:bg-accent-hover transition">+ Transação</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-surface-elevated border-t border-white/10 flex justify-around py-3 text-xs">
+    <a href="dashboard.html" class="flex flex-col items-center text-accent-primary font-medium">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Dashboard
+    </a>
+    <a href="carteira.html" class="flex flex-col items-center text-text-muted hover:text-text-primary">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Carteira
+    </a>
+    <a href="historico.html" class="flex flex-col items-center text-text-muted hover:text-text-primary">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Histórico
+    </a>
+    <a href="nova-transacao.html" class="flex flex-col items-center text-text-muted hover:text-text-primary">
+      <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      Nova
+    </a>
+  </div>
+
+  <main class="pt-24 pb-24 md:pb-12 px-6 max-w-6xl mx-auto">
+    <!-- Hero com resumo da carteira -->
+    <section class="mb-10">
+      <p class="text-text-muted text-sm mb-2">Bem-vindo de volta, investidor</p>
+      <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">
+        Sua carteira de <span class="text-accent-primary">FIIs</span> em um só lugar
+      </h1>
+
+      <!-- Cards de resumo -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface-card border border-white/5 rounded-2xl p-6">
+          <p class="text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Total Investido</p>
+          <p class="font-display text-3xl font-bold">R$ 48.750,00</p>
+          <p class="text-text-muted text-sm mt-1">12 ativos na carteira</p>
+        </div>
+        <div class="bg-surface-card border border-white/5 rounded-2xl p-6">
+          <p class="text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Valor Atual</p>
+          <p class="font-display text-3xl font-bold">R$ 52.130,50</p>
+          <p class="text-status-success text-sm mt-1 font-medium">+6,94% em relação ao investido</p>
+        </div>
+        <div class="bg-surface-card border border-white/5 rounded-2xl p-6">
+          <p class="text-text-muted text-xs uppercase tracking-wider font-medium mb-2">Lucro / Prejuízo Total</p>
+          <p class="font-display text-3xl font-bold text-status-success">+R$ 3.380,50</p>
+          <p class="text-status-success text-sm mt-1 font-medium">+6,94%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid de dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+      <!-- Gráfico de alocação -->
+      <div class="lg:col-span-2 bg-surface-card border border-white/5 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-display text-xl font-bold">Alocação da carteira</h2>
+          <span class="text-text-muted text-sm">Por ticket</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Donut chart em SVG -->
+          <svg width="220" height="220" viewBox="0 0 220 220" class="shrink-0">
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#1E212B" stroke-width="28" />
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#7C5CFF" stroke-width="28" stroke-dasharray="452 565" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 110 110)" />
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#9178FF" stroke-width="28" stroke-dasharray="169 565" stroke-dashoffset="-452" stroke-linecap="round" transform="rotate(-90 110 110)" />
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#A78BFA" stroke-width="28" stroke-dasharray="113 565" stroke-dashoffset="-621" stroke-linecap="round" transform="rotate(-90 110 110)" />
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#4B5563" stroke-width="28" stroke-dasharray="84 565" stroke-dashoffset="-734" stroke-linecap="round" transform="rotate(-90 110 110)" />
+            <text x="110" y="105" text-anchor="middle" fill="#F4F4F5" font-size="14" font-family="Inter" font-weight="600">12</text>
+            <text x="110" y="125" text-anchor="middle" fill="#71717A" font-size="10" font-family="Inter">ativos</text>
+          </svg>
+          <div class="flex-1 w-full">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-accent-primary"></div>
+                  <span class="text-sm font-medium">HGLG11</span>
+                </div>
+                <span class="text-text-secondary text-sm">25%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-accent-hover"></div>
+                  <span class="text-sm font-medium">XPML11</span>
+                </div>
+                <span class="text-text-secondary text-sm">18%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-purple-400"></div>
+                  <span class="text-sm font-medium">VISC11</span>
+                </div>
+                <span class="text-text-secondary text-sm">12%</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-gray-600"></div>
+                  <span class="text-sm font-medium">Outros</span>
+                </div>
+                <span class="text-text-secondary text-sm">45%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maiores variações -->
+      <div class="bg-surface-card border border-white/5 rounded-2xl p-6">
+        <h2 class="font-display text-xl font-bold mb-6">Maiores variações</h2>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-3 bg-surface-alt rounded-xl">
+            <div>
+              <p class="font-medium">VISC11</p>
+              <p class="text-text-muted text-xs">R$ 112,40 atual</p>
+            </div>
+            <span class="text-status-success font-display font-bold">+14,2%</span>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-surface-alt rounded-xl">
+            <div>
+              <p class="font-medium">KNRI11</p>
+              <p class="text-text-muted text-xs">R$ 142,10 atual</p>
+            </div>
+            <span class="text-status-success font-display font-bold">+9,8%</span>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-surface-alt rounded-xl">
+            <div>
+              <p class="font-medium">MXRF11</p>
+              <p class="text-text-muted text-xs">R$ 9,85 atual</p>
+            </div>
+            <span class="text-status-danger font-display font-bold">-3,4%</span>
+          </div>
+          <div class="flex items-center justify-between p-3 bg-surface-alt rounded-xl">
+            <div>
+              <p class="font-medium">HGLG11</p>
+              <p class="text-text-muted text-xs">R$ 25,30 atual</p>
+            </div>
+            <span class="text-status-danger font-display font-bold">-1,2%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Últimas transações -->
+    <section class="bg-surface-card border border-white/5 rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-display text-xl font-bold">Últimas transações</h2>
+        <a href="historico.html" class="text-accent-primary text-sm font-medium hover:underline">Ver histórico completo</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-text-muted border-b border-white/5 text-left">
+              <th class="pb-3 font-medium">Ativo</th>
+              <th class="pb-3 font-medium">Tipo</th>
+              <th class="pb-3 font-medium">Data</th>
+              <th class="pb-3 font-medium">Quantidade</th>
+              <th class="pb-3 font-medium">Preço</th>
+              <th class="pb-3 font-medium text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody class="text-text-secondary">
+            <tr class="border-b border-white/5">
+              <td class="py-4 font-medium text-text-primary">HGLG11</td>
+              <td class="py-4"><span class="px-2 py-1 rounded-md bg-status-success/10 text-status-success text-xs font-medium">Compra</span></td>
+              <td class="py-4">02/07/2026</td>
+              <td class="py-4">10</td>
+              <td class="py-4">R$ 25,30</td>
+              <td class="py-4 text-right">R$ 253,00</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="py-4 font-medium text-text-primary">XPML11</td>
+              <td class="py-4"><span class="px-2 py-1 rounded-md bg-status-success/10 text-status-success text-xs font-medium">Compra</span></td>
+              <td class="py-4">28/06/2026</td>
+              <td class="py-4">15</td>
+              <td class="py-4">R$ 98,50</td>
+              <td class="py-4 text-right">R$ 1.477,50</td>
+            </tr>
+            <tr>
+              <td class="py-4 font-medium text-text-primary">MXRF11</td>
+              <td class="py-4"><span class="px-2 py-1 rounded-md bg-status-danger/10 text-status-danger text-xs font-medium">Venda</span></td>
+              <td class="py-4">20/06/2026</td>
+              <td class="py-4">50</td>
+              <td class="py-4">R$ 9,90</td>
+              <td class="py-4 text-right">R$ 495,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

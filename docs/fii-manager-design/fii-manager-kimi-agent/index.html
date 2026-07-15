@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FII Manager — Controle total dos seus fundos imobiliários</title>
+  <meta name="description" content="Acompanhe, analise e gerencie sua carteira de FIIs com precisão." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#fafaf9',
+            surface: '#ffffff',
+            ink: '#1c1917',
+            'text-secondary': '#57534e',
+            muted: '#78716c',
+            line: '#e7e5e4',
+            accent: '#0f766e',
+            'accent-hover': '#115e59',
+            'accent-light': '#ccfbf1',
+            'accent-soft': '#f0fdfa',
+            profit: '#059669',
+            'profit-soft': '#d1fae5',
+            loss: '#e11d48',
+            'loss-soft': '#ffe4e6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'SF Pro Display', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SF Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-base text-ink">
+  <!-- Header / Topbar -->
+  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-accent text-white flex items-center justify-center font-bold text-sm shadow-md">
+          FII
+        </div>
+        <div>
+          <h1 class="text-base font-semibold tracking-tight">FII Manager</h1>
+          <p class="text-[11px] text-muted -mt-0.5">Controle total da sua carteira</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="btn-ghost px-4 py-2 text-sm text-ink">Dashboard</a>
+        <a href="historico.html" class="btn-ghost px-4 py-2 text-sm">Histórico</a>
+        <a href="nova-transacao.html" class="btn-primary px-4 py-2 text-sm ml-2">Nova transação</a>
+      </nav>
+
+      <button class="md:hidden btn-ghost p-2" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <!-- Cabeçalho da página -->
+    <section class="mb-6 lg:mb-8 animate-fade-in">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl lg:text-3xl font-semibold tracking-tight">Dashboard</h2>
+          <p class="text-text-secondary mt-1">Visão consolidada da sua carteira de fundos imobiliários.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-muted">Atualizado em 02/07/2026, 10:41</span>
+          <a href="nova-transacao.html" class="btn-primary px-4 py-2.5 text-sm whitespace-nowrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Nova transação
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPIs principais -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 animate-fade-in" style="animation-delay:0.04s">
+      <article class="card p-5">
+        <p class="text-xs font-medium text-muted uppercase tracking-wide">Total investido</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-2 font-mono tracking-tight">R$ 124.830,00</p>
+        <p class="text-xs text-muted mt-1">Soma de todas as compras</p>
+      </article>
+
+      <article class="card p-5">
+        <p class="text-xs font-medium text-muted uppercase tracking-wide">Valor atual</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-2 font-mono tracking-tight">R$ 138.450,20</p>
+        <p class="text-xs text-muted mt-1">Cotação atual × quantidade</p>
+      </article>
+
+      <article class="card p-5 border-l-4 border-l-profit">
+        <p class="text-xs font-medium text-muted uppercase tracking-wide">Lucro / Prejuízo total</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-2 font-mono tracking-tight text-profit">+R$ 13.620,20</p>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="badge badge-profit">+10,91%</span>
+          <span class="text-xs text-muted">Rendimento no período</span>
+        </div>
+      </article>
+
+      <article class="card p-5">
+        <p class="text-xs font-medium text-muted uppercase tracking-wide">Quantidade de ativos</p>
+        <p class="text-2xl lg:text-3xl font-semibold mt-2 font-mono tracking-tight">8</p>
+        <p class="text-xs text-muted mt-1">FIIs diferentes na carteira</p>
+      </article>
+    </section>
+
+    <!-- Distribuição da carteira -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6 animate-fade-in" style="animation-delay:0.08s">
+      <div class="card p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold">Distribuição da carteira</h3>
+          <button class="btn-ghost text-xs px-3 py-1.5">Exportar</button>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-6 lg:gap-10">
+          <!-- Donut chart via SVG -->
+          <div class="relative w-40 h-40 lg:w-48 lg:h-48 shrink-0">
+            <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#e7e5e4" stroke-width="14" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#0f766e" stroke-width="14" stroke-dasharray="87.96 163.36" stroke-linecap="round" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#2dd4bf" stroke-width="14" stroke-dasharray="75.4 176" stroke-dashoffset="-87.96" stroke-linecap="round" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#14b8a6" stroke-width="14" stroke-dasharray="50.27 200.35" stroke-dashoffset="-163.36" stroke-linecap="round" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#99f6e4" stroke-width="14" stroke-dasharray="37.7 213.62" stroke-dashoffset="-213.62" stroke-linecap="round" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-[10px] text-muted uppercase tracking-wide">Carteira</span>
+              <span class="text-lg font-semibold font-mono">8 ativos</span>
+            </div>
+          </div>
+
+          <div class="flex-1 w-full">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-accent"></span>
+                  <span class="font-medium">MXRF11</span>
+                </div>
+                <span class="font-mono font-medium">R$ 38.430,00</span>
+                <span class="font-mono text-muted">27,7%</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-teal-400"></span>
+                  <span class="font-medium">HGLG11</span>
+                </div>
+                <span class="font-mono font-medium">R$ 32.940,00</span>
+                <span class="font-mono text-muted">23,8%</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-teal-500"></span>
+                  <span class="font-medium">KNRI11</span>
+                </div>
+                <span class="font-mono font-medium">R$ 21.960,00</span>
+                <span class="font-mono text-muted">15,9%</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-teal-100"></span>
+                  <span class="font-medium">Outros 5</span>
+                </div>
+                <span class="font-mono font-medium">R$ 45.120,20</span>
+                <span class="font-mono text-muted">32,6%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumo por segmento -->
+      <div class="card p-5">
+        <h3 class="text-base font-semibold mb-4">Exposição por segmento</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-text-secondary">Logística</span>
+              <span class="font-mono font-medium">35%</span>
+            </div>
+            <div class="w-full h-2 bg-line rounded-full overflow-hidden">
+              <div class="h-full bg-accent rounded-full" style="width:35%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-text-secondary">Shoppings</span>
+              <span class="font-mono font-medium">28%</span>
+            </div>
+            <div class="w-full h-2 bg-line rounded-full overflow-hidden">
+              <div class="h-full bg-teal-400 rounded-full" style="width:28%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-text-secondary">Lajes Corporativas</span>
+              <span class="font-mono font-medium">22%</span>
+            </div>
+            <div class="w-full h-2 bg-line rounded-full overflow-hidden">
+              <div class="h-full bg-teal-500 rounded-full" style="width:22%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-text-secondary">Híbrido / Outros</span>
+              <span class="font-mono font-medium">15%</span>
+            </div>
+            <div class="w-full h-2 bg-line rounded-full overflow-hidden">
+              <div class="h-full bg-teal-100 rounded-full" style="width:15%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela da carteira -->
+    <section class="card overflow-hidden animate-fade-in" style="animation-delay:0.12s">
+      <div class="p-5 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h3 class="text-base font-semibold">Minha carteira</h3>
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-muted" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="Buscar ativo..." class="pl-9 pr-4 py-2 text-sm w-full sm:w-56" />
+          </div>
+          <button class="btn-secondary px-3 py-2 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full min-w-[980px]">
+          <thead>
+            <tr class="bg-base/50 border-b border-line">
+              <th class="table-header text-left px-5 py-3">Ativo</th>
+              <th class="table-header text-left px-4 py-3">Data</th>
+              <th class="table-header text-right px-4 py-3">Preço médio</th>
+              <th class="table-header text-right px-4 py-3">Qtd</th>
+              <th class="table-header text-right px-4 py-3">Preço atual</th>
+              <th class="table-header text-right px-4 py-3">Valor investido</th>
+              <th class="table-header text-right px-4 py-3">Valor atual</th>
+              <th class="table-header text-right px-4 py-3">L/P</th>
+              <th class="table-header text-right px-4 py-3">% L/P</th>
+              <th class="table-header text-right px-5 py-3">% Carteira</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-xs">MX</div>
+                  <div>
+                    <p class="font-semibold">MXRF11</p>
+                    <p class="text-[11px] text-muted">Maxima Renda</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4 font-mono text-text-secondary">12/03/2024</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10,35</td>
+              <td class="px-4 py-4 text-right font-mono">3.600</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10,67</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 37.260,00</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 38.412,00</td>
+              <td class="px-4 py-4 text-right font-mono font-medium text-profit">+R$ 1.152,00</td>
+              <td class="px-4 py-4 text-right"><span class="badge badge-profit">+3,09%</span></td>
+              <td class="px-5 py-4 text-right font-mono font-semibold">27,8%</td>
+            </tr>
+
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-xs">HG</div>
+                  <div>
+                    <p class="font-semibold">HGLG11</p>
+                    <p class="text-[11px] text-muted">CSHG Logística</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4 font-mono text-text-secondary">08/06/2024</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 17,40</td>
+              <td class="px-4 py-4 text-right font-mono">1.900</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 17,34</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 33.060,00</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 32.946,00</td>
+              <td class="px-4 py-4 text-right font-mono font-medium text-loss">-R$ 114,00</td>
+              <td class="px-4 py-4 text-right"><span class="badge badge-loss">-0,34%</span></td>
+              <td class="px-5 py-4 text-right font-mono font-semibold">23,8%</td>
+            </tr>
+
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-xs">KN</div>
+                  <div>
+                    <p class="font-semibold">KNRI11</p>
+                    <p class="text-[11px] text-muted">Kinea Índices</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4 font-mono text-text-secondary">22/09/2024</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 12,80</td>
+              <td class="px-4 py-4 text-right font-mono">1.700</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 12,92</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 21.760,00</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 21.964,00</td>
+              <td class="px-4 py-4 text-right font-mono font-medium text-profit">+R$ 204,00</td>
+              <td class="px-4 py-4 text-right"><span class="badge badge-profit">+0,94%</span></td>
+              <td class="px-5 py-4 text-right font-mono font-semibold">15,9%</td>
+            </tr>
+
+            <tr class="border-b border-line hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent-soft text-accent flex items-center justify-center font-mono font-semibold text-xs">XP</div>
+                  <div>
+                    <p class="font-semibold">XPLG11</p>
+                    <p class="text-[11px] text-muted">XP Log</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4 font-mono text-text-secondary">15/11/2024</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 9,85</td>
+              <td class="px-4 py-4 text-right font-mono">1.100</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10,32</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 10.835,00</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 11.352,00</td>
+              <td class="px-4 py-4 text-right font-mono font-medium text-profit">+R$ 517,00</td>
+              <td class="px-4 py-4 text-right"><span class="badge badge-profit">+4,77%</span></td>
+              <td class="px-5 py-4 text-right font-mono font-semibold">8,2%</td>
+            </tr>
+
+            <tr class="hover:bg-base/40 transition-colors">
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-line text-muted flex items-center justify-center font-mono font-semibold text-xs">+3</div>
+                  <div>
+                    <p class="font-semibold text-text-secondary">Outros ativos</p>
+                    <p class="text-[11px] text-muted">VISC11, BTLG11, HGCR11, HGRU11</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4 font-mono text-text-secondary">—</td>
+              <td class="px-4 py-4 text-right font-mono">—</td>
+              <td class="px-4 py-4 text-right font-mono">—</td>
+              <td class="px-4 py-4 text-right font-mono">—</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 21.915,00</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 33.776,20</td>
+              <td class="px-4 py-4 text-right font-mono font-medium text-profit">+R$ 11.861,20</td>
+              <td class="px-4 py-4 text-right"><span class="badge badge-profit">+54,12%</span></td>
+              <td class="px-5 py-4 text-right font-mono font-semibold">24,3%</td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-base/60 border-t border-line font-medium text-sm">
+            <tr>
+              <td class="px-5 py-4 font-semibold" colspan="5">Totais</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 124.830,00</td>
+              <td class="px-4 py-4 text-right font-mono">R$ 138.450,20</td>
+              <td class="px-4 py-4 text-right font-mono text-profit">+R$ 13.620,20</td>
+              <td class="px-4 py-4 text-right"><span class="badge badge-profit">+10,91%</span></td>
+              <td class="px-5 py-4 text-right font-mono">100%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer simples -->
+  <footer class="border-t border-line mt-8 py-6">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-muted">© 2026 FII Manager. Protótipo de validação de design.</p>
+      <p class="text-xs text-muted">Dados de exemplo. Não constitui recomendação de investimento.</p>
+    </div>
+  </footer>
+</body>
+</html>

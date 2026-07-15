@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FII Manager - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eefbf3',
+              100: '#d6f5e0',
+              200: '#b0eac5',
+              300: '#7dd9a2',
+              400: '#48c07b',
+              500: '#25a55f',
+              600: '#16864b',
+              700: '#126a3d',
+              800: '#115432',
+              900: '#0f452b',
+              950: '#072615',
+            },
+            surface: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              700: '#1e293b',
+              800: '#1a2235',
+              850: '#151d2e',
+              900: '#111827',
+              950: '#0b101b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-surface-950 text-slate-200 font-sans antialiased">
+
+  <!-- Sidebar -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-900 border-r border-slate-800 z-40 flex flex-col">
+    <div class="p-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-brand-500 rounded-lg flex items-center justify-center">
+          <i class="fa-solid fa-building-columns text-white text-sm"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-white tracking-tight">FII Manager</h1>
+          <p class="text-xs text-slate-500">Gestão de Fundos Imobiliários</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-500/10 text-brand-400 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+        Dashboard
+      </a>
+      <a href="portfolio.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-briefcase w-5 text-center"></i>
+        Carteira
+      </a>
+      <a href="transacoes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+        Histórico
+      </a>
+      <a href="nova-transacao.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-plus-circle w-5 text-center"></i>
+        Nova Transação
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-800">
+      <div class="flex items-center gap-3 px-3 py-2">
+        <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-medium text-slate-300">ED</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-slate-300 truncate">Eduardo Sales</p>
+          <p class="text-xs text-slate-500 truncate">eduardo@email.com</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-950/80 backdrop-blur-md border-b border-slate-800 px-8 py-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white">Dashboard</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Visão geral dos seus investimentos</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-xs text-slate-500 bg-slate-800 px-3 py-1.5 rounded-full">
+            <i class="fa-solid fa-circle text-green-400 text-[6px] align-middle mr-1.5"></i>
+            Dados atualizados: 02/07/2026
+          </span>
+          <button class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors">
+            <i class="fa-solid fa-bell text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-8 space-y-8">
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Total Investido -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-slate-500 font-medium">Total Investido</span>
+            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
+              <i class="fa-solid fa-arrow-down text-blue-400 text-xs"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold text-white">R$ 247.850,00</p>
+          <p class="text-xs text-slate-500 mt-1">18 ativos na carteira</p>
+        </div>
+
+        <!-- Valor Atual -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-slate-500 font-medium">Valor Atual</span>
+            <div class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <i class="fa-solid fa-arrow-trend-up text-brand-400 text-xs"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold text-white">R$ 268.320,50</p>
+          <p class="text-xs text-slate-500 mt-1">Última cotação: 02/07/2026</p>
+        </div>
+
+        <!-- Lucro / Prejuízo -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-slate-500 font-medium">Lucro / Prejuízo</span>
+            <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
+              <i class="fa-solid fa-chart-line text-green-400 text-xs"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold text-green-400">+R$ 20.470,50</p>
+          <p class="text-xs text-green-500/70 mt-1 font-medium">+8,26% de rentabilidade</p>
+        </div>
+
+        <!-- Dividendos (mês) -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-slate-500 font-medium">Dividendos (Jun/26)</span>
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
+              <i class="fa-solid fa-hand-holding-dollar text-amber-400 text-xs"></i>
+            </div>
+          </div>
+          <p class="text-2xl font-bold text-white">R$ 2.845,30</p>
+          <p class="text-xs text-slate-500 mt-1">Yield mensal: 1,06%</p>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Composição da Carteira (Pie Chart visual) -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-6 lg:col-span-1">
+          <h3 class="text-sm font-semibold text-white mb-4">Composição por Segmento</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                <span class="text-sm text-slate-400">Logística</span>
+              </div>
+              <span class="text-sm font-medium text-white">32%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-brand-500 h-2 rounded-full" style="width: 32%"></div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                <span class="text-sm text-slate-400">Lajes Corporativas</span>
+              </div>
+              <span class="text-sm font-medium text-white">24%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-blue-500 h-2 rounded-full" style="width: 24%"></div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                <span class="text-sm text-slate-400">Shopping</span>
+              </div>
+              <span class="text-sm font-medium text-white">18%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-amber-500 h-2 rounded-full" style="width: 18%"></div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                <span class="text-sm text-slate-400">Recebíveis</span>
+              </div>
+              <span class="text-sm font-medium text-white">14%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-purple-500 h-2 rounded-full" style="width: 14%"></div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                <span class="text-sm text-slate-400">Outros</span>
+              </div>
+              <span class="text-sm font-medium text-white">12%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-rose-500 h-2 rounded-full" style="width: 12%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rentabilidade Mensal (Bar Chart visual) -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-6 lg:col-span-2">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-sm font-semibold text-white">Rentabilidade Mensal (2026)</h3>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <div class="w-2.5 h-2.5 rounded-sm bg-brand-500"></div>
+                <span class="text-xs text-slate-500">Carteira</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <div class="w-2.5 h-2.5 rounded-sm bg-slate-600"></div>
+                <span class="text-xs text-slate-500">IFIX</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-end justify-between gap-2 h-48">
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="w-full flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500/80 rounded-t-md" style="height: 80px"></div>
+                <div class="w-full bg-slate-600/50 rounded-t-md" style="height: 55px"></div>
+              </div>
+              <span class="text-xs text-slate-500">Jan</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="w-full flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500/80 rounded-t-md" style="height: 45px"></div>
+                <div class="w-full bg-slate-600/50 rounded-t-md" style="height: 30px"></div>
+              </div>
+              <span class="text-xs text-slate-500">Fev</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="w-full flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500/80 rounded-t-md" style="height: 95px"></div>
+                <div class="w-full bg-slate-600/50 rounded-t-md" style="height: 70px"></div>
+              </div>
+              <span class="text-xs text-slate-500">Mar</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="w-full flex flex-col items-center gap-1">
+                <div class="w-full bg-rose-500/80 rounded-t-md" style="height: 30px"></div>
+                <div class="w-full bg-slate-600/50 rounded-t-md" style="height: 20px"></div>
+              </div>
+              <span class="text-xs text-slate-500">Abr</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="w-full flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500/80 rounded-t-md" style="height: 110px"></div>
+                <div class="w-full bg-slate-600/50 rounded-t-md" style="height: 85px"></div>
+              </div>
+              <span class="text-xs text-slate-500">Mai</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="w-full flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500/80 rounded-t-md" style="height: 65px"></div>
+                <div class="w-full bg-slate-600/50 rounded-t-md" style="height: 50px"></div>
+              </div>
+              <span class="text-xs text-slate-500">Jun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 5 Ativos + Dividendos -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Top 5 Ativos -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-white">Top 5 Ativos - Maior Rentabilidade</h3>
+            <a href="portfolio.html" class="text-xs text-brand-400 hover:text-brand-300 transition-colors">Ver todos</a>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-sm">HGLG</div>
+                <div>
+                  <p class="text-sm font-medium text-white">CSHG Logística</p>
+                  <p class="text-xs text-slate-500">Logística</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-green-400">+18,4%</p>
+                <p class="text-xs text-slate-500">R$ 12.450,00</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-sm">KNRI</div>
+                <div>
+                  <p class="text-sm font-medium text-white">Kinea Renda Imob.</p>
+                  <p class="text-xs text-slate-500">Lajes Corporativas</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-green-400">+15,2%</p>
+                <p class="text-xs text-slate-500">R$ 8.720,00</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-sm">XPML</div>
+                <div>
+                  <p class="text-sm font-medium text-white">XP Malls</p>
+                  <p class="text-xs text-slate-500">Shopping</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-green-400">+12,7%</p>
+                <p class="text-xs text-slate-500">R$ 6.340,00</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-sm">VISC</div>
+                <div>
+                  <p class="text-sm font-medium text-white">Vinci Shopping</p>
+                  <p class="text-xs text-slate-500">Shopping</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-green-400">+10,1%</p>
+                <p class="text-xs text-slate-500">R$ 5.180,00</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-sm">BTLG</div>
+                <div>
+                  <p class="text-sm font-medium text-white">BTG Pactual Logística</p>
+                  <p class="text-xs text-slate-500">Logística</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-green-400">+9,3%</p>
+                <p class="text-xs text-slate-500">R$ 4.920,00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Próximos Dividendos -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-white">Próximos Dividendos</h3>
+            <span class="text-xs text-slate-500">Julho/2026</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold text-sm">HGLG</div>
+                <div>
+                  <p class="text-sm font-medium text-white">CSHG Logística</p>
+                  <p class="text-xs text-slate-500">Data-base: 15/07</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 1,25/cota</p>
+                <p class="text-xs text-slate-500">Yield: 0,82%</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold text-sm">KNRI</div>
+                <div>
+                  <p class="text-sm font-medium text-white">Kinea Renda Imob.</p>
+                  <p class="text-xs text-slate-500">Data-base: 20/07</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 0,98/cota</p>
+                <p class="text-xs text-slate-500">Yield: 0,71%</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold text-sm">XPML</div>
+                <div>
+                  <p class="text-sm font-medium text-white">XP Malls</p>
+                  <p class="text-xs text-slate-500">Data-base: 10/07</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 0,85/cota</p>
+                <p class="text-xs text-slate-500">Yield: 0,65%</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 font-bold text-sm">VISC</div>
+                <div>
+                  <p class="text-sm font-medium text-white">Vinci Shopping</p>
+                  <p class="text-xs text-slate-500">Data-base: 25/07</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 0,72/cota</p>
+                <p class="text-xs text-slate-500">Yield: 0,58%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

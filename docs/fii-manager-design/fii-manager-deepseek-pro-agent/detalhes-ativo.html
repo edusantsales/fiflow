@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FII Manager - Detalhes do Ativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eefbf3', 100: '#d6f5e0', 200: '#b0eac5', 300: '#7dd9a2',
+              400: '#48c07b', 500: '#25a55f', 600: '#16864b', 700: '#126a3d',
+              800: '#115432', 900: '#0f452b', 950: '#072615',
+            },
+            surface: {
+              50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0',
+              700: '#1e293b', 800: '#1a2235', 850: '#151d2e', 900: '#111827', 950: '#0b101b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-surface-950 text-slate-200 font-sans antialiased">
+
+  <!-- Sidebar -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-900 border-r border-slate-800 z-40 flex flex-col">
+    <div class="p-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-brand-500 rounded-lg flex items-center justify-center">
+          <i class="fa-solid fa-building-columns text-white text-sm"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-white tracking-tight">FII Manager</h1>
+          <p class="text-xs text-slate-500">Gestão de Fundos Imobiliários</p>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard
+      </a>
+      <a href="portfolio.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-500/10 text-brand-400 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-briefcase w-5 text-center"></i> Carteira
+      </a>
+      <a href="transacoes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Histórico
+      </a>
+      <a href="nova-transacao.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-plus-circle w-5 text-center"></i> Nova Transação
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800">
+      <div class="flex items-center gap-3 px-3 py-2">
+        <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-medium text-slate-300">ED</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-slate-300 truncate">Eduardo Sales</p>
+          <p class="text-xs text-slate-500 truncate">eduardo@email.com</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 min-h-screen">
+    <header class="sticky top-0 z-30 bg-surface-950/80 backdrop-blur-md border-b border-slate-800 px-8 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <a href="portfolio.html" class="text-slate-400 hover:text-white transition-colors">
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-sm">HGLG</div>
+            <div>
+              <h2 class="text-xl font-bold text-white">HGLG11</h2>
+              <p class="text-sm text-slate-500">CSHG Logística · Segmento: Logística</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="nova-transacao.html" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-cart-shopping text-xs"></i> Comprar
+          </a>
+          <a href="nova-transacao.html" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i> Vender
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-8 space-y-6">
+
+      <!-- KPI do Ativo -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Preço Atual</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <p class="text-lg font-bold text-white">R$ 199,50</p>
+            <span class="text-xs text-green-400 font-medium">+2,3% hoje</span>
+          </div>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Quantidade</span>
+          <p class="text-lg font-bold text-white mt-1">450 cotas</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Preço Médio</span>
+          <p class="text-lg font-bold text-white mt-1">R$ 168,50</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">% da Carteira</span>
+          <p class="text-lg font-bold text-white mt-1">33,5%</p>
+        </div>
+      </div>
+
+      <!-- Valores e Rentabilidade -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5">
+          <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Valor Investido</span>
+          <p class="text-2xl font-bold text-white mt-2">R$ 75.825,00</p>
+          <p class="text-xs text-slate-500 mt-1">450 cotas x R$ 168,50 (médio)</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5">
+          <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Valor Atual</span>
+          <p class="text-2xl font-bold text-white mt-2">R$ 89.775,00</p>
+          <p class="text-xs text-slate-500 mt-1">450 cotas x R$ 199,50</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-5">
+          <span class="text-xs text-slate-500 uppercase tracking-wider font-medium">Lucro / Prejuízo</span>
+          <p class="text-2xl font-bold text-green-400 mt-2">+R$ 13.950,00</p>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="bg-green-500/10 text-green-400 text-xs font-medium px-2 py-0.5 rounded-full">+18,4%</span>
+            <span class="text-xs text-slate-500">de rentabilidade</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de evolução + Dividendos -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Evolução do Preço (simulação de gráfico) -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-6 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-white">Evolução do Preço (12 meses)</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-500 bg-slate-800 px-2 py-1 rounded-full">Preço médio: R$ 168,50</span>
+            </div>
+          </div>
+          <!-- Simulação visual de gráfico de linha -->
+          <div class="relative h-48 bg-slate-800/30 rounded-lg overflow-hidden">
+            <!-- Grid lines -->
+            <div class="absolute inset-0 flex flex-col justify-between px-4 py-2">
+              <div class="border-b border-slate-800/50 w-full h-0"></div>
+              <div class="border-b border-slate-800/50 w-full h-0"></div>
+              <div class="border-b border-slate-800/50 w-full h-0"></div>
+              <div class="border-b border-slate-800/50 w-full h-0"></div>
+            </div>
+            <!-- SVG Line Chart -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 180" preserveAspectRatio="none">
+              <!-- Area fill -->
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#25a55f" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#25a55f" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,140 L50,135 L100,120 L150,110 L200,100 L250,95 L300,85 L350,70 L400,60 L450,50 L500,40 L550,30 L600,25 L600,180 L0,180 Z" fill="url(#areaGrad)"/>
+              <path d="M0,140 L50,135 L100,120 L150,110 L200,100 L250,95 L300,85 L350,70 L400,60 L450,50 L500,40 L550,30 L600,25" fill="none" stroke="#25a55f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Preço médio line -->
+              <line x1="0" y1="90" x2="600" y2="90" stroke="#475569" stroke-width="1" stroke-dasharray="6,4"/>
+            </svg>
+            <!-- Labels -->
+            <div class="absolute bottom-2 left-0 right-0 flex justify-between px-4">
+              <span class="text-[10px] text-slate-500">Jul/25</span>
+              <span class="text-[10px] text-slate-500">Set/25</span>
+              <span class="text-[10px] text-slate-500">Nov/25</span>
+              <span class="text-[10px] text-slate-500">Jan/26</span>
+              <span class="text-[10px] text-slate-500">Mar/26</span>
+              <span class="text-[10px] text-slate-500">Mai/26</span>
+              <span class="text-[10px] text-slate-500">Jul/26</span>
+            </div>
+            <div class="absolute top-2 right-4">
+              <span class="text-xs font-bold text-green-400">R$ 199,50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dividendos -->
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-6">
+          <h3 class="text-sm font-semibold text-white mb-4">Histórico de Dividendos</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-2.5 bg-slate-800/50 rounded-lg">
+              <div>
+                <p class="text-sm text-white font-medium">R$ 1,25/cota</p>
+                <p class="text-xs text-slate-500">Jun/2026</p>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 562,50</p>
+                <p class="text-xs text-slate-500">Yield: 0,82%</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 bg-slate-800/50 rounded-lg">
+              <div>
+                <p class="text-sm text-white font-medium">R$ 1,18/cota</p>
+                <p class="text-xs text-slate-500">Mai/2026</p>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 531,00</p>
+                <p class="text-xs text-slate-500">Yield: 0,78%</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 bg-slate-800/50 rounded-lg">
+              <div>
+                <p class="text-sm text-white font-medium">R$ 1,20/cota</p>
+                <p class="text-xs text-slate-500">Abr/2026</p>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 540,00</p>
+                <p class="text-xs text-slate-500">Yield: 0,80%</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-2.5 bg-slate-800/50 rounded-lg">
+              <div>
+                <p class="text-sm text-white font-medium">R$ 1,22/cota</p>
+                <p class="text-xs text-slate-500">Mar/2026</p>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-amber-400">R$ 549,00</p>
+                <p class="text-xs text-slate-500">Yield: 0,81%</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-500">Total 12 meses</span>
+              <span class="text-sm font-bold text-amber-400">R$ 6.450,00</span>
+            </div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-xs text-slate-500">Dividend Yield (12m)</span>
+              <span class="text-sm font-bold text-amber-400">8,5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Histórico de Transações do Ativo -->
+      <div class="bg-surface-900 rounded-xl border border-slate-800 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-white">Histórico de Transações - HGLG11</h3>
+          <span class="text-xs text-slate-500">8 transações</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-800/30">
+                <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Data</th>
+                <th class="text-center px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Tipo</th>
+                <th class="text-right px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Qtd</th>
+                <th class="text-right px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Preço Unit.</th>
+                <th class="text-right px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Valor Total</th>
+                <th class="text-right px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Preço Médio Acum.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/50">
+              <tr class="hover:bg-slate-800/30 transition-colors">
+                <td class="px-5 py-3 text-white">15/06/2026</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="inline-flex items-center gap-1 bg-blue-500/10 text-blue-400 text-xs font-medium px-2 py-1 rounded-full">
+                    <i class="fa-solid fa-cart-shopping text-[10px]"></i> Compra
+                  </span>
+                </td>
+                <td class="px-5 py-3 text-right text-white font-medium">100</td>
+                <td class="px-5 py-3 text-right text-slate-400">R$ 165,80</td>
+                <td class="px-5 py-3 text-right text-white">R$ 16.585,90</td>
+                <td class="px-5 py-3 text-right text-slate-400">R$ 168,50</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 transition-colors">
+                <td class="px-5 py-3 text-white">20/03/2026</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="inline-flex items-center gap-1 bg-blue-500/10 text-blue-400 text-xs font-medium px-2 py-1 rounded-full">
+                    <i class="fa-solid fa-cart-shopping text-[10px]"></i> Compra
+                  </span>
+                </td>
+                <td class="px-5 py-3 text-right text-white font-medium">150</td>
+                <td class="px-5 py-3 text-right text-slate-400">R$ 170,20</td>
+                <td class="px-5 py-3 text-right text-white">R$ 25.535,90</td>
+                <td class="px-5 py-3 text-right text-slate-400">R$ 169,30</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 transition-colors">
+                <td class="px-5 py-3 text-white">10/12/2025</td>
+                <td class="px-5 py-3 text-center">
+                  <span class="inline-flex items-center gap-1 bg-blue-500/10 text-blue-400 text-xs font-medium px-2 py-1 rounded-full">
+                    <i class="fa-solid fa-cart-shopping text-[10px]"></i> Compra
+                  </span>
+                </td>
+                <td class="px-5 py-3 text-right text-white font-medium">200</td>
+                <td class="px-5 py-3 text-right text-slate-400">R$ 168,00</td>
+                <td class="px-5 py-3 text-right text-white">R$ 33.605,90</td>
+                <td class="px-5 py-3 text-right text-slate-400">R$ 168,50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

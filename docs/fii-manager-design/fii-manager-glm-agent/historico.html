@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Histórico — FII Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#FAF7F0', 'porcelain-deep': '#F2ECE0',
+            ink: '#1C1917', 'ink-soft': '#57534E', 'ink-muted': '#8B847D',
+            gold: '#A9702A', 'gold-soft': '#D9B574', 'gold-tint': '#F5E9D0',
+            'emerald-deep': '#16724F', 'emerald-tint': '#DCF2E6',
+            terra: '#A23B2E', 'terra-tint': '#F6E0DC',
+            line: '#E7DFD0', surface: '#FFFFFF',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            sans: ['Manrope', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Manrope', sans-serif; background: #FAF7F0; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .nav-active { background: #1C1917; color: #FAF7F0; }
+    .nav-active .nav-dot { opacity: 1; }
+  </style>
+</head>
+<body class="text-ink antialiased">
+
+  <div class="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col border-r border-line bg-porcelain sticky top-0 h-screen">
+      <div class="px-6 py-7 border-b border-line">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-ink grid place-items-center">
+            <span class="font-display text-gold text-lg font-semibold">F</span>
+          </div>
+          <div>
+            <p class="font-display text-lg font-medium leading-none">FII Manager</p>
+            <p class="text-xs text-ink-muted mt-1 tracking-wide">Patrimônio imobiliário</p>
+          </div>
+        </div>
+      </div>
+      <nav class="flex-1 px-3 py-6 space-y-1">
+        <a href="dashboard.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition">
+          <span class="nav-dot h-1.5 w-1.5 rounded-full bg-gold opacity-0 transition"></span>Dashboard
+        </a>
+        <a href="carteira.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition">
+          <span class="nav-dot h-1.5 w-1.5 rounded-full bg-gold opacity-0 transition"></span>Carteira
+        </a>
+        <a href="transacao.html" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition">
+          <span class="nav-dot h-1.5 w-1.5 rounded-full bg-gold opacity-0 transition"></span>Nova transação
+        </a>
+        <a href="historico.html" class="nav-active flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium">
+          <span class="nav-dot h-1.5 w-1.5 rounded-full bg-gold"></span>Histórico
+        </a>
+      </nav>
+      <div class="px-3 pb-5">
+        <div class="rounded-2xl bg-ink p-4 text-porcelain">
+          <p class="font-display text-sm font-medium leading-snug">Movimentações</p>
+          <p class="text-xs text-porcelain/60 mt-1 leading-snug">48 transações registradas em 2 anos.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex flex-col min-h-screen">
+
+      <header class="sticky top-0 z-10 bg-porcelain/85 backdrop-blur border-b border-line">
+        <div class="flex items-center justify-between px-6 lg:px-10 py-4">
+          <div class="flex items-center gap-3">
+            <div class="lg:hidden h-9 w-9 rounded-xl bg-ink grid place-items-center">
+              <span class="font-display text-gold text-lg font-semibold">F</span>
+            </div>
+            <div>
+              <p class="text-xs text-ink-muted tracking-wide">Movimentações</p>
+              <h1 class="font-display text-xl font-medium leading-none mt-0.5">Histórico</h1>
+            </div>
+          </div>
+          <a href="transacao.html" class="inline-flex items-center gap-2 rounded-xl bg-ink text-porcelain px-4 py-2.5 text-sm font-semibold hover:bg-ink/90 transition">
+            <span class="text-gold">+</span> Nova transação
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-6 lg:px-10 py-8 space-y-8">
+
+        <!-- Filtros -->
+        <section class="rounded-2xl bg-surface border border-line p-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Ano -->
+            <div>
+              <label class="block text-xs font-semibold tracking-widest uppercase text-ink-muted mb-2">Ano</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button class="rounded-lg bg-ink text-porcelain px-3 py-1.5 text-sm font-semibold">2025</button>
+                <button class="rounded-lg border border-line bg-porcelain px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition">2024</button>
+                <button class="rounded-lg border border-line bg-porcelain px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition">2023</button>
+                <button class="rounded-lg border border-line bg-porcelain px-3 py-1.5 text-sm font-medium text-ink-muted hover:bg-porcelain-deep transition">Tudo</button>
+              </div>
+            </div>
+            <!-- Ticker -->
+            <div>
+              <label class="block text-xs font-semibold tracking-widest uppercase text-ink-muted mb-2">Ticker</label>
+              <div class="relative">
+                <select class="w-full appearance-none rounded-lg border border-line bg-porcelain px-3 py-2 text-sm font-medium focus:outline-none focus:border-gold/60">
+                  <option>Todos os ativos</option>
+                  <option>KNRI11</option>
+                  <option>HGLG11</option>
+                  <option>MXRF11</option>
+                  <option>XPLG11</option>
+                </select>
+                <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+            <!-- Tipo -->
+            <div>
+              <label class="block text-xs font-semibold tracking-widest uppercase text-ink-muted mb-2">Tipo</label>
+              <div class="flex gap-1.5">
+                <button class="rounded-lg bg-emerald-tint text-emerald-deep px-3 py-1.5 text-sm font-semibold">Compras</button>
+                <button class="rounded-lg border border-line bg-porcelain px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition">Vendas</button>
+                <button class="rounded-lg border border-line bg-porcelain px-3 py-1.5 text-sm font-medium text-ink-muted hover:bg-porcelain-deep transition">Todas</button>
+              </div>
+            </div>
+            <!-- Busca -->
+            <div>
+              <label class="block text-xs font-semibold tracking-widest uppercase text-ink-muted mb-2">Buscar</label>
+              <div class="relative">
+                <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" placeholder="Data, ativo…" class="w-full rounded-lg border border-line bg-porcelain pl-9 pr-3 py-2 text-sm placeholder:text-ink-muted focus:outline-none focus:border-gold/60" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Chips de filtro ativo -->
+          <div class="mt-5 pt-5 border-t border-line flex items-center gap-2 flex-wrap">
+            <span class="text-xs text-ink-muted">Filtros ativos:</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-tint text-gold px-3 py-1 text-xs font-semibold">
+              2025 <button class="text-gold/60 hover:text-gold">×</button>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-tint text-gold px-3 py-1 text-xs font-semibold">
+              Compras <button class="text-gold/60 hover:text-gold">×</button>
+            </span>
+            <button class="text-xs text-ink-muted hover:text-ink underline underline-offset-2">Limpar tudo</button>
+          </div>
+        </section>
+
+        <!-- Totais consolidados do filtro -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-surface border border-line p-5">
+            <p class="text-xs font-semibold tracking-widest uppercase text-ink-muted mb-3">Transações</p>
+            <p class="font-mono text-2xl font-semibold tnum">18</p>
+          </div>
+          <div class="rounded-2xl bg-surface border border-line p-5">
+            <p class="text-xs font-semibold tracking-widest uppercase text-ink-muted mb-3">Compras</p>
+            <p class="font-mono text-2xl font-semibold tnum">R$ 78.450</p>
+          </div>
+          <div class="rounded-2xl bg-surface border border-line p-5">
+            <p class="text-xs font-semibold tracking-widest uppercase text-ink-muted mb-3">Vendas</p>
+            <p class="font-mono text-2xl font-semibold tnum">R$ 0,00</p>
+          </div>
+          <div class="rounded-2xl bg-gold-tint border border-gold/30 p-5">
+            <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-3">Volume total</p>
+            <p class="font-mono text-2xl font-semibold tnum text-gold">R$ 78.450</p>
+          </div>
+        </section>
+
+        <!-- Tabela de histórico -->
+        <section class="rounded-2xl bg-surface border border-line overflow-hidden">
+          <div class="px-6 py-5 border-b border-line flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-xl font-medium">Transações de 2025</h2>
+              <p class="text-sm text-ink-muted mt-0.5">18 compras · ordenado por data (mais recente)</p>
+            </div>
+            <button class="rounded-lg border border-line bg-porcelain px-3 py-2 text-sm font-medium text-ink-soft hover:bg-porcelain-deep transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Exportar
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-ink-muted text-xs font-semibold tracking-wider uppercase bg-porcelain">
+                  <th class="px-6 py-3">Data</th>
+                  <th class="px-3 py-3">Ativo</th>
+                  <th class="px-3 py-3">Tipo</th>
+                  <th class="px-3 py-3 text-right">Qtd.</th>
+                  <th class="px-3 py-3 text-right">Preço</th>
+                  <th class="px-3 py-3 text-right">Valor</th>
+                  <th class="px-6 py-3 text-right">Corretagem</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+
+                <tr class="hover:bg-porcelain/50 transition">
+                  <td class="px-6 py-4 tnum text-ink-soft">02/07/2025</td>
+                  <td class="px-3 py-4"><span class="font-mono font-semibold tnum">HGLG11</span></td>
+                  <td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-tint text-emerald-deep px-2.5 py-0.5 text-xs font-semibold">▲ Compra</span></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">50</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 185,30</td>
+                  <td class="px-3 py-4 text-right font-mono tnum font-semibold">R$ 9.265,00</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+
+                <tr class="hover:bg-porcelain/50 transition">
+                  <td class="px-6 py-4 tnum text-ink-soft">15/06/2025</td>
+                  <td class="px-3 py-4"><span class="font-mono font-semibold tnum">MXRF11</span></td>
+                  <td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-tint text-emerald-deep px-2.5 py-0.5 text-xs font-semibold">▲ Compra</span></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">300</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 10,42</td>
+                  <td class="px-3 py-4 text-right font-mono tnum font-semibold">R$ 3.126,00</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+
+                <tr class="hover:bg-porcelain/50 transition">
+                  <td class="px-6 py-4 tnum text-ink-soft">28/05/2025</td>
+                  <td class="px-3 py-4"><span class="font-mono font-semibold tnum">VISC11</span></td>
+                  <td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-tint text-emerald-deep px-2.5 py-0.5 text-xs font-semibold">▲ Compra</span></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">30</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 98,70</td>
+                  <td class="px-3 py-4 text-right font-mono tnum font-semibold">R$ 2.961,00</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+
+                <tr class="hover:bg-porcelain/50 transition">
+                  <td class="px-6 py-4 tnum text-ink-soft">10/05/2025</td>
+                  <td class="px-3 py-4"><span class="font-mono font-semibold tnum">KNRI11</span></td>
+                  <td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-tint text-emerald-deep px-2.5 py-0.5 text-xs font-semibold">▲ Compra</span></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">40</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 139,90</td>
+                  <td class="px-3 py-4 text-right font-mono tnum font-semibold">R$ 5.596,00</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+
+                <tr class="hover:bg-porcelain/50 transition">
+                  <td class="px-6 py-4 tnum text-ink-soft">22/04/2025</td>
+                  <td class="px-3 py-4"><span class="font-mono font-semibold tnum">XPLG11</span></td>
+                  <td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-tint text-emerald-deep px-2.5 py-0.5 text-xs font-semibold">▲ Compra</span></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">30</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 129,95</td>
+                  <td class="px-3 py-4 text-right font-mono tnum font-semibold">R$ 3.898,50</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+
+                <tr class="hover:bg-porcelain/50 transition">
+                  <td class="px-6 py-4 tnum text-ink-soft">03/04/2025</td>
+                  <td class="px-3 py-4"><span class="font-mono font-semibold tnum">BCFF11</span></td>
+                  <td class="px-3 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-tint text-emerald-deep px-2.5 py-0.5 text-xs font-semibold">▲ Compra</span></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">200</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 8,50</td>
+                  <td class="px-3 py-4 text-right font-mono tnum font-semibold">R$ 1.700,00</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+
+              </tbody>
+
+              <tfoot>
+                <tr class="bg-porcelain-deep font-semibold border-t-2 border-ink">
+                  <td class="px-6 py-4 text-ink" colspan="3">Totais do período</td>
+                  <td class="px-3 py-4 text-right font-mono tnum">650</td>
+                  <td class="px-3 py-4 text-right"></td>
+                  <td class="px-3 py-4 text-right font-mono tnum">R$ 26.546,50</td>
+                  <td class="px-6 py-4 text-right font-mono tnum text-ink-muted">R$ 0,00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="px-6 py-4 border-t border-line flex items-center justify-between text-sm text-ink-muted">
+            <span>Mostrando 6 de 18 transações</span>
+            <div class="flex items-center gap-1">
+              <button class="h-8 w-8 rounded-lg border border-line hover:bg-porcelain transition">‹</button>
+              <button class="h-8 w-8 rounded-lg bg-ink text-porcelain font-semibold">1</button>
+              <button class="h-8 w-8 rounded-lg border border-line hover:bg-porcelain transition">2</button>
+              <button class="h-8 w-8 rounded-lg border border-line hover:bg-porcelain transition">3</button>
+              <button class="h-8 w-8 rounded-lg border border-line hover:bg-porcelain transition">›</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="px-6 lg:px-10 py-6 border-t border-line text-xs text-ink-muted">
+        FII Manager · protótipo de validação · <a href="index.html" class="text-gold hover:underline">voltar ao índice</a>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>

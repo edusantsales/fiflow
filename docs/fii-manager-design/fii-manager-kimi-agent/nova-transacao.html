@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova transação — FII Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#fafaf9',
+            surface: '#ffffff',
+            ink: '#1c1917',
+            'text-secondary': '#57534e',
+            muted: '#78716c',
+            line: '#e7e5e4',
+            accent: '#0f766e',
+            'accent-hover': '#115e59',
+            'accent-light': '#ccfbf1',
+            'accent-soft': '#f0fdfa',
+            profit: '#059669',
+            'profit-soft': '#d1fae5',
+            loss: '#e11d48',
+            'loss-soft': '#ffe4e6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'SF Pro Display', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SF Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-base text-ink">
+  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-accent text-white flex items-center justify-center font-bold text-sm shadow-md">FII</div>
+        <div>
+          <h1 class="text-base font-semibold tracking-tight">FII Manager</h1>
+          <p class="text-[11px] text-muted -mt-0.5">Controle total da sua carteira</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="index.html" class="btn-ghost px-4 py-2 text-sm">Dashboard</a>
+        <a href="historico.html" class="btn-ghost px-4 py-2 text-sm">Histórico</a>
+        <a href="nova-transacao.html" class="btn-primary px-4 py-2 text-sm ml-2">Nova transação</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <section class="max-w-2xl mx-auto animate-fade-in">
+      <div class="mb-6">
+        <div class="flex items-center gap-2 text-sm text-muted mb-2">
+          <a href="index.html" class="hover:text-accent transition-colors">Dashboard</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <span>Nova transação</span>
+        </div>
+        <h2 class="text-2xl lg:text-3xl font-semibold tracking-tight">Nova transação</h2>
+        <p class="text-text-secondary mt-1">Registre uma compra ou venda de FII na sua carteira.</p>
+      </div>
+
+      <form class="card p-6 lg:p-8 space-y-6">
+        <!-- Tipo -->
+        <div class="space-y-3">
+          <label>Tipo da transação</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="tipo" value="compra" class="peer sr-only" checked />
+              <div class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-line bg-surface text-sm font-medium text-text-secondary peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                Compra
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tipo" value="venda" class="peer sr-only" />
+              <div class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-line bg-surface text-sm font-medium text-text-secondary peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+                Venda
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="md:col-span-2">
+            <label for="ativo">Ativo (ticker)</label>
+            <input type="text" id="ativo" placeholder="Ex: MXRF11" />
+            <p class="text-xs text-muted mt-1.5">Digite o código do FII, como MXRF11 ou HGLG11.</p>
+          </div>
+
+          <div>
+            <label for="data">Data da transação</label>
+            <input type="date" id="data" value="2026-07-02" />
+          </div>
+
+          <div>
+            <label for="quantidade">Quantidade de cotas</label>
+            <input type="number" id="quantidade" min="1" placeholder="Ex: 100" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="preco">Preço unitário (R$)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted">R$</span>
+              <input type="number" id="preco" step="0.01" min="0" placeholder="0,00" class="pl-10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview calculado -->
+        <div class="bg-accent-soft border border-accent-light rounded-xl p-5">
+          <h3 class="text-sm font-semibold text-accent mb-3">Resumo da transação</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <p class="text-xs text-accent/80 uppercase tracking-wide">Quantidade</p>
+              <p class="text-xl font-semibold font-mono text-ink mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-accent/80 uppercase tracking-wide">Preço unitário</p>
+              <p class="text-xl font-semibold font-mono text-ink mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs text-accent/80 uppercase tracking-wide">Valor total</p>
+              <p class="text-xl font-semibold font-mono text-ink mt-1">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+          <a href="index.html" class="btn-secondary px-5 py-2.5 text-sm">Cancelar</a>
+          <button type="submit" class="btn-primary px-6 py-2.5 text-sm">Salvar transação</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-line mt-8 py-6">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-muted">© 2026 FII Manager. Protótipo de validação de design.</p>
+      <p class="text-xs text-muted">Dados de exemplo. Não constitui recomendação de investimento.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FII Manager - Carteira</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eefbf3', 100: '#d6f5e0', 200: '#b0eac5', 300: '#7dd9a2',
+              400: '#48c07b', 500: '#25a55f', 600: '#16864b', 700: '#126a3d',
+              800: '#115432', 900: '#0f452b', 950: '#072615',
+            },
+            surface: {
+              50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0',
+              700: '#1e293b', 800: '#1a2235', 850: '#151d2e', 900: '#111827', 950: '#0b101b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-surface-950 text-slate-200 font-sans antialiased">
+
+  <!-- Sidebar -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-900 border-r border-slate-800 z-40 flex flex-col">
+    <div class="p-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-brand-500 rounded-lg flex items-center justify-center">
+          <i class="fa-solid fa-building-columns text-white text-sm"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-white tracking-tight">FII Manager</h1>
+          <p class="text-xs text-slate-500">Gestão de Fundos Imobiliários</p>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard
+      </a>
+      <a href="portfolio.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-500/10 text-brand-400 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-briefcase w-5 text-center"></i> Carteira
+      </a>
+      <a href="transacoes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Histórico
+      </a>
+      <a href="nova-transacao.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 font-medium text-sm transition-colors">
+        <i class="fa-solid fa-plus-circle w-5 text-center"></i> Nova Transação
+      </a>
+    </nav>
+    <div class="p-4 border-t border-slate-800">
+      <div class="flex items-center gap-3 px-3 py-2">
+        <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-medium text-slate-300">ED</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-slate-300 truncate">Eduardo Sales</p>
+          <p class="text-xs text-slate-500 truncate">eduardo@email.com</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 min-h-screen">
+    <header class="sticky top-0 z-30 bg-surface-950/80 backdrop-blur-md border-b border-slate-800 px-8 py-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white">Carteira</h2>
+          <p class="text-sm text-slate-500 mt-0.5">Detalhamento de todos os ativos</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="nova-transacao.html" class="bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i> Nova Transação
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-8 space-y-6">
+
+      <!-- Resumo da Carteira -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Total Investido</span>
+          <p class="text-lg font-bold text-white mt-1">R$ 247.850,00</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Valor Atual</span>
+          <p class="text-lg font-bold text-white mt-1">R$ 268.320,50</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Lucro / Prejuízo</span>
+          <p class="text-lg font-bold text-green-400 mt-1">+R$ 20.470,50</p>
+        </div>
+        <div class="bg-surface-900 rounded-xl border border-slate-800 p-4">
+          <span class="text-xs text-slate-500">Rentabilidade</span>
+          <p class="text-lg font-bold text-green-400 mt-1">+8,26%</p>
+        </div>
+      </div>
+
+      <!-- Filtros e Busca -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px] max-w-sm">
+          <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+          <input type="text" placeholder="Buscar por ticker ou nome..." class="w-full bg-slate-800 border border-slate-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+        </div>
+        <select class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+          <option>Todos os segmentos</option>
+          <option>Logística</option>
+          <option>Lajes Corporativas</option>
+          <option>Shopping</option>
+          <option>Recebíveis</option>
+        </select>
+        <select class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+          <option>Ordenar por</option>
+          <option>Maior Rentabilidade</option>
+          <option>Menor Rentabilidade</option>
+          <option>Maior % Carteira</option>
+          <option>Ordem Alfabética</option>
+        </select>
+      </div>
+
+      <!-- Tabela de Ativos -->
+      <div class="bg-surface-900 rounded-xl border border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-800/30">
+                <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Ativo</th>
+                <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Segmento</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Qtd</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Preço Médio</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Preço Atual</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Valor Investido</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Valor Atual</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Lucro/Prej.</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">% Rentab.</th>
+                <th class="text-right px-5 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">% Carteira</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/50">
+              <!-- HGLG11 -->
+              <tr class="hover:bg-slate-800/30 transition-colors cursor-pointer" onclick="window.location.href='detalhes-ativo.html'">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-xs">HGLG</div>
+                    <div>
+                      <p class="font-medium text-white">HGLG11</p>
+                      <p class="text-xs text-slate-500">CSHG Logística</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="text-xs bg-slate-800 px-2 py-1 rounded-full text-slate-400">Logística</span></td>
+                <td class="px-5 py-4 text-right text-white font-medium">450</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 168,50</td>
+                <td class="px-5 py-4 text-right text-white">R$ 199,50</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 75.825,00</td>
+                <td class="px-5 py-4 text-right text-white">R$ 89.775,00</td>
+                <td class="px-5 py-4 text-right text-green-400 font-medium">+R$ 13.950,00</td>
+                <td class="px-5 py-4 text-right">
+                  <span class="bg-green-500/10 text-green-400 text-xs font-medium px-2 py-1 rounded-full">+18,4%</span>
+                </td>
+                <td class="px-5 py-4 text-right text-slate-400">33,5%</td>
+              </tr>
+              <!-- KNRI11 -->
+              <tr class="hover:bg-slate-800/30 transition-colors cursor-pointer" onclick="window.location.href='detalhes-ativo.html'">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-xs">KNRI</div>
+                    <div>
+                      <p class="font-medium text-white">KNRI11</p>
+                      <p class="text-xs text-slate-500">Kinea Renda Imob.</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="text-xs bg-slate-800 px-2 py-1 rounded-full text-slate-400">Lajes Corp.</span></td>
+                <td class="px-5 py-4 text-right text-white font-medium">320</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 142,30</td>
+                <td class="px-5 py-4 text-right text-white">R$ 163,90</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 45.536,00</td>
+                <td class="px-5 py-4 text-right text-white">R$ 52.448,00</td>
+                <td class="px-5 py-4 text-right text-green-400 font-medium">+R$ 6.912,00</td>
+                <td class="px-5 py-4 text-right">
+                  <span class="bg-green-500/10 text-green-400 text-xs font-medium px-2 py-1 rounded-full">+15,2%</span>
+                </td>
+                <td class="px-5 py-4 text-right text-slate-400">19,5%</td>
+              </tr>
+              <!-- XPML11 -->
+              <tr class="hover:bg-slate-800/30 transition-colors cursor-pointer" onclick="window.location.href='detalhes-ativo.html'">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-xs">XPML</div>
+                    <div>
+                      <p class="font-medium text-white">XPML11</p>
+                      <p class="text-xs text-slate-500">XP Malls</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="text-xs bg-slate-800 px-2 py-1 rounded-full text-slate-400">Shopping</span></td>
+                <td class="px-5 py-4 text-right text-white font-medium">280</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 98,20</td>
+                <td class="px-5 py-4 text-right text-white">R$ 110,70</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 27.496,00</td>
+                <td class="px-5 py-4 text-right text-white">R$ 30.996,00</td>
+                <td class="px-5 py-4 text-right text-green-400 font-medium">+R$ 3.500,00</td>
+                <td class="px-5 py-4 text-right">
+                  <span class="bg-green-500/10 text-green-400 text-xs font-medium px-2 py-1 rounded-full">+12,7%</span>
+                </td>
+                <td class="px-5 py-4 text-right text-slate-400">11,6%</td>
+              </tr>
+              <!-- VISC11 -->
+              <tr class="hover:bg-slate-800/30 transition-colors cursor-pointer" onclick="window.location.href='detalhes-ativo.html'">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-xs">VISC</div>
+                    <div>
+                      <p class="font-medium text-white">VISC11</p>
+                      <p class="text-xs text-slate-500">Vinci Shopping</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="text-xs bg-slate-800 px-2 py-1 rounded-full text-slate-400">Shopping</span></td>
+                <td class="px-5 py-4 text-right text-white font-medium">200</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 115,80</td>
+                <td class="px-5 py-4 text-right text-white">R$ 127,50</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 23.160,00</td>
+                <td class="px-5 py-4 text-right text-white">R$ 25.500,00</td>
+                <td class="px-5 py-4 text-right text-green-400 font-medium">+R$ 2.340,00</td>
+                <td class="px-5 py-4 text-right">
+                  <span class="bg-green-500/10 text-green-400 text-xs font-medium px-2 py-1 rounded-full">+10,1%</span>
+                </td>
+                <td class="px-5 py-4 text-right text-slate-400">9,5%</td>
+              </tr>
+              <!-- BTLG11 -->
+              <tr class="hover:bg-slate-800/30 transition-colors cursor-pointer" onclick="window.location.href='detalhes-ativo.html'">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 font-bold text-xs">BTLG</div>
+                    <div>
+                      <p class="font-medium text-white">BTLG11</p>
+                      <p class="text-xs text-slate-500">BTG Pactual Logística</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="text-xs bg-slate-800 px-2 py-1 rounded-full text-slate-400">Logística</span></td>
+                <td class="px-5 py-4 text-right text-white font-medium">180</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 102,40</td>
+                <td class="px-5 py-4 text-right text-white">R$ 111,90</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 18.432,00</td>
+                <td class="px-5 py-4 text-right text-white">R$ 20.142,00</td>
+                <td class="px-5 py-4 text-right text-green-400 font-medium">+R$ 1.710,00</td>
+                <td class="px-5 py-4 text-right">
+                  <span class="bg-green-500/10 text-green-400 text-xs font-medium px-2 py-1 rounded-full">+9,3%</span>
+                </td>
+                <td class="px-5 py-4 text-right text-slate-400">7,5%</td>
+              </tr>
+              <!-- MXRF11 -->
+              <tr class="hover:bg-slate-800/30 transition-colors cursor-pointer" onclick="window.location.href='detalhes-ativo.html'">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400 font-bold text-xs">MXRF</div>
+                    <div>
+                      <p class="font-medium text-white">MXRF11</p>
+                      <p class="text-xs text-slate-500">Maxi Renda</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="text-xs bg-slate-800 px-2 py-1 rounded-full text-slate-400">Recebíveis</span></td>
+                <td class="px-5 py-4 text-right text-white font-medium">600</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 10,25</td>
+                <td class="px-5 py-4 text-right text-white">R$ 9,80</td>
+                <td class="px-5 py-4 text-right text-slate-400">R$ 6.150,00</td>
+                <td class="px-5 py-4 text-right text-white">R$ 5.880,00</td>
+                <td class="px-5 py-4 text-right text-rose-400 font-medium">-R$ 270,00</td>
+                <td class="px-5 py-4 text-right">
+                  <span class="bg-rose-500/10 text-rose-400 text-xs font-medium px-2 py-1 rounded-full">-4,4%</span>
+                </td>
+                <td class="px-5 py-4 text-right text-slate-400">2,2%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Footer da tabela -->
+        <div class="border-t border-slate-800 px-5 py-3 bg-slate-800/20">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-500">Mostrando 6 de 18 ativos</span>
+            <div class="flex items-center gap-1">
+              <button class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-500 text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="w-8 h-8 rounded-lg bg-brand-500 text-white text-xs font-medium">1</button>
+              <button class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 text-xs hover:text-white transition-colors">2</button>
+              <button class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 text-xs hover:text-white transition-colors">3</button>
+              <button class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-500 text-xs"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

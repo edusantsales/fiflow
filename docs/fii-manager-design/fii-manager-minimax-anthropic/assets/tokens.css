@@ -1,0 +1,401 @@
+/* ============================================================
+   FII-MANAGER — design tokens
+   Direção: "Bússola de bordo" — instrumento náutico / carta
+   Autor: design lead (revisão para evitar o cream-genérico)
+   ============================================================ */
+
+:root {
+  /* ---- Paleta (5 hexes) ----
+     paper       : fundo de "papel de carta" — mais quente e mais
+                   amarelado que o cream genérico, com leve tinta
+                   verde. NÃO é o #F4F1EA do template AI.
+     ink         : grafite quente, quase preto, nunca #000 puro.
+     sea         : azul-petróleo profundo, herda do verde-tinta de
+                   carta náutica. Acento principal.
+     kelp        : verde-musgo escuro, segundo acento.
+     ember       : laranja-tijolo queimado (NÃO terracotta
+                   genérico) — usado só para prejuízo e ações de
+                   risco. NUNCA como decoração.
+  */
+  --paper:        #E7DFC7;
+  --paper-soft:   #DED5B9;
+  --ink:          #1F1B16;
+  --ink-soft:     #4A4137;
+  --ink-faint:    #6E6453;
+  --sea:          #0E3A3A;
+  --sea-bright:   #1B5959;
+  --kelp:         #1F4D3A;
+  --ember:        #B6431F;
+  --ember-soft:   #D67852;
+  --rule:         #1F1B1614;    /* hairlines de 1px */
+
+  /* ---- Tipografia ----
+     Display : Fraunces — usada COM RESTRIÇÃO (só no bearing e nos
+               h1 de capa). opsz 144 + itálico opcional = lettering
+               de instrumento antigo.
+     Body    : Inter — voz neutra, ótima em tabela densa.
+     Data    : JetBrains Mono — TODOS os números, R$, tickers, %.
+               tabular-nums sempre.
+  */
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---- Escala tipográfica (intencional) ---- */
+  --t-bear:    6.5rem;     /* o "bearing" do dashboard */
+  --t-bear-l:  9.5rem;     /* telas grandes */
+  --t-h1:      2.75rem;
+  --t-h2:      1.5rem;
+  --t-h3:      1.125rem;
+  --t-body:    0.9375rem;
+  --t-small:   0.8125rem;
+  --t-tiny:    0.6875rem;  /* micro-rótulos em caps */
+
+  /* ---- Espaçamento (escala 4) ---- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-8:  48px;
+  --s-10: 64px;
+  --s-12: 96px;
+
+  /* ---- Geometria ----
+     Risco deliberado: raio zero. Estamos fazendo instrumento,
+     não botão de fintech.
+  */
+  --r-0: 0;
+  --shadow-inset: inset 0 0 0 1px var(--rule);
+}
+
+/* ---- Reset enxuto ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Reticulado de meridianos — textura sutilíssima do "instrumento".
+   Não é gradiente, não é sombra. São traços de 1px a 8% de opacidade,
+   simulando o reticulado de uma carta náutica ao fundo. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right,  var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+body > * { position: relative; z-index: 1; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+
+/* ---- Utilitários tipográficos ---- */
+.font-display { font-family: var(--font-display); font-optical-sizing: auto; }
+.font-mono    { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular      { font-variant-numeric: tabular-nums; }
+
+/* Micro-rótulos — caps largas, monospaced. Usados como "eyebrows". */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Hairline horizontal — substitui border-radius por divisão seca. */
+.rule        { border-top: 1px solid var(--rule); }
+.rule-strong { border-top: 1px solid var(--ink); }
+
+/* "Instrument" — caixa de módulo do painel.
+   Sem rounded, com hairline interna. */
+.instrument {
+  background: transparent;
+  box-shadow: var(--shadow-inset);
+  padding: var(--s-5);
+}
+
+/* Números grandes do bearing — Fraunces opsz alto + tabular. */
+.bearing {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 0;
+  font-weight: 500;
+  font-size: var(--t-bear);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.bearing--lg { font-size: var(--t-bear-l); }
+
+/* Tabela de dados — densa, monospaced, com regras finas. */
+.t-data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.t-data th, .t-data td {
+  text-align: right;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.t-data th:first-child, .t-data td:first-child {
+  text-align: left;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.t-data thead th {
+  font-weight: 500;
+  font-size: var(--t-tiny);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+  padding-top: 0;
+}
+.t-data tbody tr:hover { background: var(--paper-soft); }
+.t-data .ticker {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Estados semânticos */
+.up   { color: var(--kelp); }
+.down { color: var(--ember); }
+.muted{ color: var(--ink-faint); }
+
+/* Botões — sem arredondar, com hairline. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.btn:hover { background: transparent; color: var(--ink); }
+.btn:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+input.field, select.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 120ms ease;
+}
+input.field:focus, select.field:focus {
+  border-bottom-color: var(--sea-bright);
+}
+input.field::placeholder { color: var(--ink-faint); }
+
+label.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: var(--s-2);
+}
+
+/* Sidebar — ícones a 1px, alinhados à esquerda, vertical. */
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.side-link:hover { color: var(--ink); background: var(--paper-soft); }
+.side-link[aria-current="page"] {
+  color: var(--ink);
+  border-left-color: var(--ink);
+  background: var(--paper-soft);
+}
+
+/* Bússola girando — assinatura visual do hero do dashboard.
+   Anima só se o usuário permitir movimento. */
+.compass {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.compass svg { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .compass .needle {
+    transform-origin: 50% 50%;
+    animation: drift 14s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(8deg); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compass .needle { animation: none; }
+}
+
+/* Ticker do sidebar — wordmark. */
+.wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96, "SOFT" 0;
+  font-weight: 600;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.wordmark .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--ember);
+  margin-right: 4px;
+  vertical-align: 2px;
+}
+
+/* Pequeno "tick" ornamental — usado em dividers, lembra meridiano. */
+.tickrow {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--ink-faint);
+}
+.tickrow span {
+  display: inline-block;
+  width: 1px;
+  height: 8px;
+  background: currentColor;
+}
+.tickrow span:nth-child(3n) { height: 14px; }
+.tickrow span:nth-child(5n) { height: 18px; }
+
+/* Faixa de "ribbon" no topo do hero — marca do instrumento. */
+.ribbon {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Layout principal — sidebar fixa + área rolável. */
+.app {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+@media (max-width: 880px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: static; }
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  border-right: 1px solid var(--ink);
+  padding: var(--s-5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  background: var(--paper);
+}
+.side .meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 0 var(--s-4);
+}
+
+main.content {
+  padding: var(--s-6) var(--s-8);
+  max-width: 1280px;
+}
+@media (max-width: 880px) {
+  main.content { padding: var(--s-5) var(--s-4); }
+}
+
+/* Seções */
+section.module + section.module { margin-top: var(--s-8); }
+
+/* Sparkline minimalista para o dashboard. */
+.spark {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+.spark path { fill: none; stroke: var(--sea); stroke-width: 1.25; }
+.spark .area { fill: var(--sea); opacity: 0.06; stroke: none; }
+
+/* Distribuição por setor — barra horizontal segmentada. */
+.bar-segments {
+  display: flex;
+  height: 14px;
+  border: 1px solid var(--ink);
+  overflow: hidden;
+}
+.bar-segments > span { display: block; height: 100%; }
+
+/* Cores setoriais (5 hexes sob demanda, todos dessaturados). */
+.cat-log     { background: #0E3A3A; }  /* Logística */
+.cat-shop    { background: #1F4D3A; }  /* Shopping */
+.cat-office  { background: #6E6453; }  /* Lajes corporativas */
+.cat-res     { background: #B6431F; }  /* Residencial */
+.cat-other   { background: #C9A14A; }  /* Outros */
+
+/* Focus visível em qualquer elemento focável. */
+:focus-visible {
+  outline: 2px solid var(--sea-bright);
+  outline-offset: 2px;
+}
+</content>
+</invoke>

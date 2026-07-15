@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FII Manager — Protótipos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#FAF7F0',
+            'porcelain-deep': '#F2ECE0',
+            ink: '#1C1917',
+            'ink-soft': '#57534E',
+            'ink-muted': '#8B847D',
+            gold: '#A9702A',
+            'gold-soft': '#D9B574',
+            'gold-tint': '#F5E9D0',
+            'emerald-deep': '#16724F',
+            'emerald-tint': '#DCF2E6',
+            terra: '#A23B2E',
+            'terra-tint': '#F6E0DC',
+            line: '#E7DFD0',
+            surface: '#FFFFFF',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            sans: ['Manrope', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Manrope', sans-serif; background: #FAF7F0; }
+    .tnum { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="text-ink antialiased">
+
+  <main class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+
+    <!-- Cabeçalho editorial -->
+    <header class="mb-14">
+      <div class="flex items-center gap-2 text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-6">
+        <span class="h-px w-10 bg-gold/50"></span>
+        Protótipos de validação
+      </div>
+      <h1 class="font-display text-5xl md:text-7xl font-medium leading-[0.95] tracking-tight">
+        FII <span class="italic text-gold">Manager</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-ink-soft text-lg leading-relaxed">
+        Gestão premium de investimentos em fundos imobiliários. Esta página é o
+        índice dos protótipos em HTML + Tailwind — abra cada tela para validar o
+        design antes da implementação.
+      </p>
+    </header>
+
+    <!-- Ficha de DNA visual -->
+    <section class="grid md:grid-cols-3 gap-4 mb-16">
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <p class="text-xs font-semibold tracking-widest uppercase text-ink-muted mb-3">Paleta</p>
+        <div class="flex gap-2 mb-3">
+          <span class="h-10 w-10 rounded-lg bg-porcelain ring-1 ring-line" title="Porcelain"></span>
+          <span class="h-10 w-10 rounded-lg bg-ink" title="Ink"></span>
+          <span class="h-10 w-10 rounded-lg bg-gold" title="Gold"></span>
+          <span class="h-10 w-10 rounded-lg bg-emerald-deep" title="Lucro"></span>
+          <span class="h-10 w-10 rounded-lg bg-terra" title="Perda"></span>
+        </div>
+        <p class="text-sm text-ink-soft leading-snug">Porcelain · Ink · Gold — porcelana quente, tinta grafite e dourado terracota.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <p class="text-xs font-semibold tracking-widest uppercase text-ink-muted mb-3">Tipografia</p>
+        <p class="font-display text-2xl font-medium leading-none">Aa</p>
+        <p class="font-mono text-2xl tnum leading-none mt-1">R$ 0,00</p>
+        <p class="text-sm text-ink-soft leading-snug mt-3">Fraunces (alma) · Manrope (UI) · JetBrains Mono (números).</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <p class="text-xs font-semibold tracking-widest uppercase text-ink-muted mb-3">Princípio</p>
+        <p class="font-display text-lg leading-snug">Dados como cidadãos de primeira classe.</p>
+        <p class="text-sm text-ink-soft leading-snug mt-3">Premium e confiante. Sem parecer app de investimentos comum.</p>
+      </div>
+    </section>
+
+    <!-- Grade de telas -->
+    <section>
+      <h2 class="font-display text-2xl font-medium mb-6">Telas</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+
+        <a href="dashboard.html" class="group rounded-2xl border border-line bg-surface p-7 transition hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(169,112,42,0.5)]">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-2">01 · Visão geral</p>
+              <h3 class="font-display text-2xl font-medium">Dashboard</h3>
+            </div>
+            <span class="text-ink-muted group-hover:text-gold transition">&rarr;</span>
+          </div>
+          <p class="text-sm text-ink-soft mt-3 leading-relaxed">Patrimônio total, KPIs, evolução, distribuição por setor e próximos proventos.</p>
+        </a>
+
+        <a href="carteira.html" class="group rounded-2xl border border-line bg-surface p-7 transition hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(169,112,42,0.5)]">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-2">02 · Posições</p>
+              <h3 class="font-display text-2xl font-medium">Carteira</h3>
+            </div>
+            <span class="text-ink-muted group-hover:text-gold transition">&rarr;</span>
+          </div>
+          <p class="text-sm text-ink-soft mt-3 leading-relaxed">Tabela completa de FIIs com preço médio, atual, L/P e % carteira, mais linha de totais.</p>
+        </a>
+
+        <a href="transacao.html" class="group rounded-2xl border border-line bg-surface p-7 transition hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(169,112,42,0.5)]">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-2">03 · Movimentação</p>
+              <h3 class="font-display text-2xl font-medium">Nova transação</h3>
+            </div>
+            <span class="text-ink-muted group-hover:text-gold transition">&rarr;</span>
+          </div>
+          <p class="text-sm text-ink-soft mt-3 leading-relaxed">Compra e venda com cálculo automático de novo preço médio e resumo da operação.</p>
+        </a>
+
+        <a href="historico.html" class="group rounded-2xl border border-line bg-surface p-7 transition hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(169,112,42,0.5)]">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-semibold tracking-widest uppercase text-gold mb-2">04 · Movimentações</p>
+              <h3 class="font-display text-2xl font-medium">Histórico</h3>
+            </div>
+            <span class="text-ink-muted group-hover:text-gold transition">&rarr;</span>
+          </div>
+          <p class="text-sm text-ink-soft mt-3 leading-relaxed">Todas as transações com filtros por ano e ticker, e totais consolidados.</p>
+        </a>
+
+      </div>
+    </section>
+
+    <footer class="mt-20 pt-8 border-t border-line text-sm text-ink-muted">
+      Protótipo de validação visual · HTML + Tailwind · abrir diretamente no navegador.
+    </footer>
+  </main>
+
+</body>
+</html>
